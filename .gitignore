@@ -1,0 +1,10 @@
+.monkeycode-tmp-files/
+.DS_Store
+Thumbs.db
+/storage/uploads/*
+!/storage/uploads/.gitkeep
+/public/assets/images/*
+!/public/assets/images/.gitkeep
+*.log
+.env
+.env.local
