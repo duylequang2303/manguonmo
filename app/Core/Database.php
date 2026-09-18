@@ -28,7 +28,7 @@ class Database
                     PDO::ATTR_EMULATE_PREPARES => false,
                 ]);
             } catch (PDOException $e) {
-                die('Khong ket noi duoc CSDL. Kiem tra XAMPP MySQL va file config/database.php');
+                die('Không kết nối được CSDL. Kiểm tra XAMPP MySQL và file config/database.php');
             }
         }
 

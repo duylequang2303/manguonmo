@@ -11,7 +11,7 @@ class AuthController extends Controller
 {
     public function showLogin(): void
     {
-        $this->view('auth/login', ['title' => 'Dang nhap']);
+        $this->view('auth/login', ['title' => 'Đăng nhập']);
     }
 
     public function login(): void
@@ -20,18 +20,18 @@ class AuthController extends Controller
         $password = $_POST['password'] ?? '';
 
         if ($email === '' || $password === '') {
-            Session::flash('error', 'Vui long nhap email va mat khau.');
+            Session::flash('error', 'Vui lòng nhập email và mật khẩu.');
             $this->redirect('/login');
         }
 
         $user = (new User())->verify($email, $password);
         if (!$user) {
-            Session::flash('error', 'Email hoac mat khau khong dung.');
+            Session::flash('error', 'Email hoặc mật khẩu không đúng.');
             $this->redirect('/login');
         }
 
         Auth::login($user);
-        Session::flash('success', 'Dang nhap thanh cong.');
+        Session::flash('success', 'Đăng nhập thành công.');
 
         if ($user['role'] === 'admin') {
             $this->redirect('/admin');
@@ -41,7 +41,7 @@ class AuthController extends Controller
 
     public function showRegister(): void
     {
-        $this->view('auth/register', ['title' => 'Dang ky']);
+        $this->view('auth/register', ['title' => 'Đăng ký']);
     }
 
     public function register(): void
@@ -54,42 +54,42 @@ class AuthController extends Controller
         $address = trim($_POST['address'] ?? '');
 
         if ($name === '' || $email === '' || $password === '') {
-            Session::flash('error', 'Vui long nhap day du thong tin bat buoc.');
+            Session::flash('error', 'Vui lòng nhập đầy đủ thông tin bắt buộc.');
             $this->redirect('/register');
         }
 
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            Session::flash('error', 'Email khong hop le.');
+            Session::flash('error', 'Email không hợp lệ.');
             $this->redirect('/register');
         }
 
         if (strlen($password) < 6) {
-            Session::flash('error', 'Mat khau toi thieu 6 ky tu.');
+            Session::flash('error', 'Mật khẩu tối thiểu 6 ký tự.');
             $this->redirect('/register');
         }
 
         if ($password !== $confirm) {
-            Session::flash('error', 'Xac nhan mat khau khong khop.');
+            Session::flash('error', 'Xác nhận mật khẩu không khớp.');
             $this->redirect('/register');
         }
 
         $userModel = new User();
         if ($userModel->findByEmail($email)) {
-            Session::flash('error', 'Email da duoc su dung.');
+            Session::flash('error', 'Email đã được sử dụng.');
             $this->redirect('/register');
         }
 
         $id = $userModel->register($name, $email, $password, $phone, $address);
         $user = $userModel->find($id);
         Auth::login($user);
-        Session::flash('success', 'Dang ky thanh cong.');
+        Session::flash('success', 'Đăng ký thành công.');
         $this->redirect('/');
     }
 
     public function logout(): void
     {
         Auth::logout();
-        Session::flash('success', 'Da dang xuat.');
+        Session::flash('success', 'Đã đăng xuất.');
         $this->redirect('/');
     }
 }

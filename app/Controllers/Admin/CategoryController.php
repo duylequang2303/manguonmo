@@ -12,7 +12,7 @@ class CategoryController extends Controller
     {
         $this->requireAdmin();
         $this->view('admin/categories/index', [
-            'title' => 'Loai san pham',
+            'title' => 'Loại sản phẩm',
             'categories' => (new Category())->all(),
         ], 'layouts/admin');
     }
@@ -21,7 +21,7 @@ class CategoryController extends Controller
     {
         $this->requireAdmin();
         $this->view('admin/categories/form', [
-            'title' => 'Them loai san pham',
+            'title' => 'Thêm loại sản phẩm',
             'category' => null,
         ], 'layouts/admin');
     }
@@ -33,7 +33,7 @@ class CategoryController extends Controller
         $status = (int) ($_POST['status'] ?? 1);
 
         if ($name === '') {
-            Session::flash('error', 'Ten loai khong duoc de trong.');
+            Session::flash('error', 'Tên loại không được để trống.');
             $this->redirect('/admin/categories/create');
         }
 
@@ -42,7 +42,7 @@ class CategoryController extends Controller
             'slug' => $this->slug($name),
             'status' => $status,
         ]);
-        Session::flash('success', 'Da them loai san pham.');
+        Session::flash('success', 'Đã thêm loại sản phẩm.');
         $this->redirect('/admin/categories');
     }
 
@@ -51,12 +51,12 @@ class CategoryController extends Controller
         $this->requireAdmin();
         $category = (new Category())->find((int) $id);
         if (!$category) {
-            Session::flash('error', 'Khong tim thay loai san pham.');
+            Session::flash('error', 'Không tìm thấy loại sản phẩm.');
             $this->redirect('/admin/categories');
         }
 
         $this->view('admin/categories/form', [
-            'title' => 'Sua loai san pham',
+            'title' => 'Sửa loại sản phẩm',
             'category' => $category,
         ], 'layouts/admin');
     }
@@ -68,7 +68,7 @@ class CategoryController extends Controller
         $status = (int) ($_POST['status'] ?? 1);
 
         if ($name === '') {
-            Session::flash('error', 'Ten loai khong duoc de trong.');
+            Session::flash('error', 'Tên loại không được để trống.');
             $this->redirect('/admin/categories/edit/' . $id);
         }
 
@@ -77,7 +77,7 @@ class CategoryController extends Controller
             'slug' => $this->slug($name),
             'status' => $status,
         ]);
-        Session::flash('success', 'Da cap nhat loai san pham.');
+        Session::flash('success', 'Đã cập nhật loại sản phẩm.');
         $this->redirect('/admin/categories');
     }
 
@@ -85,13 +85,26 @@ class CategoryController extends Controller
     {
         $this->requireAdmin();
         (new Category())->delete((int) $id);
-        Session::flash('success', 'Da xoa loai san pham.');
+        Session::flash('success', 'Đã xóa loại sản phẩm.');
         $this->redirect('/admin/categories');
     }
 
     private function slug(string $name): string
     {
-        $slug = strtolower(trim($name));
+        $map = [
+            'a' => 'áàảãạăắằẳẵặâấầẩẫậ',
+            'e' => 'éèẻẽẹêếềểễệ',
+            'i' => 'íìỉĩị',
+            'o' => 'óòỏõọôốồổỗộơớờởỡợ',
+            'u' => 'úùủũụưứừửữự',
+            'y' => 'ýỳỷỹỵ',
+            'd' => 'đ',
+        ];
+
+        $slug = mb_strtolower(trim($name), 'UTF-8');
+        foreach ($map as $replacement => $chars) {
+            $slug = preg_replace('/[' . $chars . ']/u', $replacement, $slug);
+        }
         $slug = preg_replace('/[^a-z0-9]+/i', '-', $slug);
         return trim($slug, '-') ?: 'category';
     }

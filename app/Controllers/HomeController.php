@@ -15,7 +15,7 @@ class HomeController extends Controller
         $result = $productModel->paginate(1, 8);
 
         $this->view('home/index', [
-            'title' => 'Trang chu',
+            'title' => 'Trang chủ',
             'products' => $result['items'],
             'categories' => $categoryModel->allActive(),
         ]);
@@ -24,6 +24,6 @@ class HomeController extends Controller
     public function notFound(): void
     {
         http_response_code(404);
-        $this->view('errors/404', ['title' => 'Khong tim thay trang']);
+        $this->view('errors/404', ['title' => 'Không tìm thấy trang']);
     }
 }

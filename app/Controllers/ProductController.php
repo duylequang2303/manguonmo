@@ -17,7 +17,7 @@ class ProductController extends Controller
         $result = (new Product())->paginate($page, 8, $categoryId ?: null, $keyword);
 
         $this->view('products/index', [
-            'title' => 'San pham',
+            'title' => 'Sản phẩm',
             'products' => $result['items'],
             'pagination' => $result,
             'categories' => (new Category())->allActive(),
@@ -31,7 +31,7 @@ class ProductController extends Controller
         $product = (new Product())->findWithCategory((int) $id);
         if (!$product) {
             http_response_code(404);
-            $this->view('errors/404', ['title' => 'Khong tim thay san pham']);
+            $this->view('errors/404', ['title' => 'Không tìm thấy sản phẩm']);
             return;
         }
 

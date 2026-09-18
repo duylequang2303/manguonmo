@@ -10,7 +10,7 @@ class AdminMiddleware
     public function handle(): bool
     {
         if (!Auth::check()) {
-            Session::flash('error', 'Vui long dang nhap.');
+            Session::flash('error', 'Vui lòng đăng nhập.');
             header('Location: ' . BASE_URL . '/login');
             exit;
         }

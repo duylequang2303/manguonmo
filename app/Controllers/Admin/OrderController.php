@@ -12,7 +12,7 @@ class OrderController extends Controller
     {
         $this->requireAdmin();
         $this->view('admin/orders/index', [
-            'title' => 'Don hang',
+            'title' => 'Đơn hàng',
             'orders' => (new Order())->allWithUser(),
         ], 'layouts/admin');
     }
@@ -23,12 +23,12 @@ class OrderController extends Controller
         $orderModel = new Order();
         $order = $orderModel->findWithUser((int) $id);
         if (!$order) {
-            Session::flash('error', 'Khong tim thay don hang.');
+            Session::flash('error', 'Không tìm thấy đơn hàng.');
             $this->redirect('/admin/orders');
         }
 
         $this->view('admin/orders/show', [
-            'title' => 'Don hang #' . $order['id'],
+            'title' => 'Đơn hàng #' . $order['id'],
             'order' => $order,
             'items' => $orderModel->itemsOf((int) $id),
         ], 'layouts/admin');
@@ -40,12 +40,12 @@ class OrderController extends Controller
         $status = $_POST['status'] ?? 'pending';
         $allowed = ['pending', 'confirmed', 'shipping', 'completed', 'cancelled'];
         if (!in_array($status, $allowed, true)) {
-            Session::flash('error', 'Trang thai khong hop le.');
+            Session::flash('error', 'Trạng thái không hợp lệ.');
             $this->redirect('/admin/orders/' . $id);
         }
 
         (new Order())->update((int) $id, ['status' => $status]);
-        Session::flash('success', 'Da cap nhat trang thai don hang.');
+        Session::flash('success', 'Đã cập nhật trạng thái đơn hàng.');
         $this->redirect('/admin/orders/' . $id);
     }
 }

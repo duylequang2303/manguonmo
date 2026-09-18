@@ -13,7 +13,7 @@ class ProductController extends Controller
     {
         $this->requireAdmin();
         $this->view('admin/products/index', [
-            'title' => 'San pham',
+            'title' => 'Sản phẩm',
             'products' => (new Product())->allWithCategory(),
         ], 'layouts/admin');
     }
@@ -22,7 +22,7 @@ class ProductController extends Controller
     {
         $this->requireAdmin();
         $this->view('admin/products/form', [
-            'title' => 'Them san pham',
+            'title' => 'Thêm sản phẩm',
             'product' => null,
             'categories' => (new Category())->all(),
         ], 'layouts/admin');
@@ -37,7 +37,7 @@ class ProductController extends Controller
         }
         $data['image'] = $this->uploadImage() ?? '';
         (new Product())->create($data);
-        Session::flash('success', 'Da them san pham.');
+        Session::flash('success', 'Đã thêm sản phẩm.');
         $this->redirect('/admin/products');
     }
 
@@ -46,12 +46,12 @@ class ProductController extends Controller
         $this->requireAdmin();
         $product = (new Product())->find((int) $id);
         if (!$product) {
-            Session::flash('error', 'Khong tim thay san pham.');
+            Session::flash('error', 'Không tìm thấy sản phẩm.');
             $this->redirect('/admin/products');
         }
 
         $this->view('admin/products/form', [
-            'title' => 'Sua san pham',
+            'title' => 'Sửa sản phẩm',
             'product' => $product,
             'categories' => (new Category())->all(),
         ], 'layouts/admin');
@@ -71,7 +71,7 @@ class ProductController extends Controller
         }
 
         (new Product())->update((int) $id, $data);
-        Session::flash('success', 'Da cap nhat san pham.');
+        Session::flash('success', 'Đã cập nhật sản phẩm.');
         $this->redirect('/admin/products');
     }
 
@@ -79,7 +79,7 @@ class ProductController extends Controller
     {
         $this->requireAdmin();
         (new Product())->delete((int) $id);
-        Session::flash('success', 'Da xoa san pham.');
+        Session::flash('success', 'Đã xóa sản phẩm.');
         $this->redirect('/admin/products');
     }
 
@@ -93,7 +93,7 @@ class ProductController extends Controller
         $status = (int) ($_POST['status'] ?? 1);
 
         if ($name === '' || $categoryId <= 0 || $price <= 0) {
-            Session::flash('error', 'Vui long nhap ten, loai va gia hop le.');
+            Session::flash('error', 'Vui lòng nhập tên, loại và giá hợp lệ.');
             return null;
         }
 
@@ -116,7 +116,7 @@ class ProductController extends Controller
         $allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
         $type = mime_content_type($_FILES['image']['tmp_name']);
         if (!in_array($type, $allowed, true)) {
-            Session::flash('error', 'Chi chap nhan anh JPG, PNG, WEBP, GIF.');
+            Session::flash('error', 'Chỉ chấp nhận ảnh JPG, PNG, WEBP, GIF.');
             return null;
         }
 

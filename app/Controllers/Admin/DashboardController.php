@@ -15,7 +15,7 @@ class DashboardController extends Controller
         $this->requireAdmin();
 
         $this->view('admin/dashboard/index', [
-            'title' => 'Trang quan tri',
+            'title' => 'Trang tổng quan',
             'stats' => [
                 'products' => count((new Product())->all()),
                 'categories' => count((new Category())->all()),

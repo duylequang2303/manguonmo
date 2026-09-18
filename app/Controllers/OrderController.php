@@ -15,12 +15,12 @@ class OrderController extends Controller
         $this->requireAuth();
         $cart = new Cart();
         if ($cart->count() === 0) {
-            Session::flash('error', 'Gio hang trong.');
+            Session::flash('error', 'Giỏ hàng đang trống.');
             $this->redirect('/cart');
         }
 
         $this->view('orders/checkout', [
-            'title' => 'Thanh toan',
+            'title' => 'Thanh toán',
             'items' => $cart->items(),
             'total' => $cart->total(),
             'user' => Auth::user(),
@@ -32,7 +32,7 @@ class OrderController extends Controller
         $this->requireAuth();
         $cart = new Cart();
         if ($cart->count() === 0) {
-            Session::flash('error', 'Gio hang trong.');
+            Session::flash('error', 'Giỏ hàng đang trống.');
             $this->redirect('/cart');
         }
 
@@ -42,7 +42,7 @@ class OrderController extends Controller
         $note = trim($_POST['note'] ?? '');
 
         if ($name === '' || $phone === '' || $address === '') {
-            Session::flash('error', 'Vui long nhap day du thong tin giao hang.');
+            Session::flash('error', 'Vui lòng nhập đầy đủ thông tin giao hàng.');
             $this->redirect('/checkout');
         }
 
@@ -57,7 +57,7 @@ class OrderController extends Controller
         ], $cart->items());
 
         $cart->clear();
-        Session::flash('success', 'Dat hang thanh cong. Ma don #' . $orderId);
+        Session::flash('success', 'Đặt hàng thành công. Mã đơn #' . $orderId);
         $this->redirect('/orders');
     }
 
@@ -66,7 +66,7 @@ class OrderController extends Controller
         $this->requireAuth();
         $orders = (new Order())->byUser(Auth::id());
         $this->view('orders/index', [
-            'title' => 'Don hang cua toi',
+            'title' => 'Đơn hàng của tôi',
             'orders' => $orders,
         ]);
     }
@@ -79,12 +79,12 @@ class OrderController extends Controller
 
         if (!$order || ((int) $order['user_id'] !== Auth::id() && !Auth::isAdmin())) {
             http_response_code(404);
-            $this->view('errors/404', ['title' => 'Khong tim thay don hang']);
+            $this->view('errors/404', ['title' => 'Không tìm thấy đơn hàng']);
             return;
         }
 
         $this->view('orders/show', [
-            'title' => 'Don hang #' . $order['id'],
+            'title' => 'Đơn hàng #' . $order['id'],
             'order' => $order,
             'items' => $orderModel->itemsOf((int) $id),
         ]);

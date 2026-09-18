@@ -63,18 +63,28 @@ CREATE TABLE order_items (
 );
 
 INSERT INTO users (name, email, password, phone, address, role) VALUES
-('Admin', 'admin@shop.local', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0900000000', 'Ha Noi', 'admin'),
-('Khach Hang', 'customer@shop.local', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0911111111', 'Ho Chi Minh', 'customer');
+('Quản trị viên', 'admin@shop.local', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0900000000', 'Hà Nội', 'admin'),
+('Khách Hàng', 'customer@shop.local', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0911111111', 'TP. Hồ Chí Minh', 'customer');
 
 INSERT INTO categories (name, slug, status) VALUES
-('Dien thoai', 'dien-thoai', 1),
+('Điện thoại', 'dien-thoai', 1),
 ('Laptop', 'laptop', 1),
-('Phu kien', 'phu-kien', 1);
+('Phụ kiện', 'phu-kien', 1);
 
 INSERT INTO products (category_id, name, description, price, quantity, image, status) VALUES
-(1, 'Smartphone A1', 'Dien thoai thong minh man hinh 6.5 inch, pin 5000mAh.', 4990000, 20, '', 1),
-(1, 'Smartphone B2', 'Camera 64MP, sac nhanh 33W.', 6290000, 15, '', 1),
-(2, 'Laptop Office 14', 'Laptop van phong RAM 8GB, SSD 256GB.', 12990000, 10, '', 1),
-(2, 'Laptop Pro 15', 'Man hinh 15.6 inch, phu hop hoc tap va lam viec.', 18990000, 8, '', 1),
-(3, 'Tai nghe Bluetooth', 'Tai nghe khong day, pin 20 gio.', 390000, 50, '', 1),
-(3, 'Sac du phong 10000mAh', 'Sac du phong nho gon, 2 cong USB.', 250000, 40, '', 1);
+(1, 'Điện thoại Smartphone A1', 'Điện thoại thông minh màn hình 6.5 inch, pin 5000mAh, camera kép.', 4990000, 20, '', 1),
+(1, 'Điện thoại Smartphone B2', 'Camera 64MP, sạc nhanh 33W, thiết kế mỏng nhẹ.', 6290000, 15, '', 1),
+(2, 'Laptop Văn Phòng 14 inch', 'Laptop văn phòng RAM 8GB, SSD 256GB, phù hợp làm việc.', 12990000, 10, '', 1),
+(2, 'Laptop Pro 15 inch', 'Màn hình 15.6 inch, phù hợp học tập và làm việc chuyên nghiệp.', 18990000, 8, '', 1),
+(3, 'Tai nghe Bluetooth', 'Tai nghe không dây, pin 20 giờ, âm bass mạnh mẽ.', 390000, 50, '', 1),
+(3, 'Sạc dự phòng 10000mAh', 'Sạc dự phòng nhỏ gọn, 2 cổng USB, hỗ trợ sạc nhanh.', 250000, 40, '', 1);
+
+INSERT INTO orders (user_id, customer_name, phone, address, note, total, status) VALUES
+(2, 'Khách Hàng', '0911111111', 'TP. Hồ Chí Minh', 'Giao giờ hành chính', 6610000, 'completed'),
+(2, 'Khách Hàng', '0911111111', 'TP. Hồ Chí Minh', NULL, 390000, 'pending');
+
+INSERT INTO order_items (order_id, product_id, product_name, price, qty, subtotal) VALUES
+(1, 2, 'Điện thoại Smartphone B2', 6290000, 1, 6290000),
+(1, 5, 'Tai nghe Bluetooth', 390000, 1, 390000),
+(2, 5, 'Tai nghe Bluetooth', 390000, 1, 390000);
+

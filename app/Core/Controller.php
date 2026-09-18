@@ -11,7 +11,7 @@ class Controller
 
         if (!is_file($viewFile)) {
             http_response_code(500);
-            echo 'View khong ton tai: ' . htmlspecialchars($view);
+            echo 'View không tồn tại: ' . htmlspecialchars($view);
             return;
         }
 
@@ -45,7 +45,7 @@ class Controller
     protected function requireAuth(): void
     {
         if (!Auth::check()) {
-            Session::flash('error', 'Vui long dang nhap.');
+            Session::flash('error', 'Vui lòng đăng nhập.');
             $this->redirect('/login');
         }
     }
@@ -55,7 +55,7 @@ class Controller
         $this->requireAuth();
         if (!Auth::isAdmin()) {
             http_response_code(403);
-            $this->view('errors/403', ['title' => 'Khong co quyen']);
+            $this->view('errors/403', ['title' => 'Không có quyền']);
             exit;
         }
     }
@@ -65,7 +65,7 @@ class Controller
         $this->requireAuth();
         if (!Auth::isCustomer() && !Auth::isAdmin()) {
             http_response_code(403);
-            $this->view('errors/403', ['title' => 'Khong co quyen']);
+            $this->view('errors/403', ['title' => 'Không có quyền']);
             exit;
         }
     }

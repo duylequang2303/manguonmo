@@ -13,7 +13,7 @@ class CartController extends Controller
     {
         $cart = new Cart();
         $this->view('cart/index', [
-            'title' => 'Gio hang',
+            'title' => 'Giỏ hàng',
             'items' => $cart->items(),
             'total' => $cart->total(),
         ]);
@@ -26,12 +26,12 @@ class CartController extends Controller
         $product = (new Product())->find($id);
 
         if (!$product || (int) $product['status'] !== 1) {
-            Session::flash('error', 'San pham khong hop le.');
+            Session::flash('error', 'Sản phẩm không hợp lệ.');
             $this->redirect('/products');
         }
 
         (new Cart())->add($product, $qty);
-        Session::flash('success', 'Da them vao gio hang.');
+        Session::flash('success', 'Đã thêm vào giỏ hàng.');
         $this->redirect('/cart');
     }
 
@@ -42,7 +42,7 @@ class CartController extends Controller
         foreach ($qtys as $id => $qty) {
             $cart->update((int) $id, (int) $qty);
         }
-        Session::flash('success', 'Da cap nhat gio hang.');
+        Session::flash('success', 'Đã cập nhật giỏ hàng.');
         $this->redirect('/cart');
     }
 
@@ -50,7 +50,7 @@ class CartController extends Controller
     {
         $id = (int) ($_POST['product_id'] ?? 0);
         (new Cart())->remove($id);
-        Session::flash('success', 'Da xoa san pham khoi gio.');
+        Session::flash('success', 'Đã xóa sản phẩm khỏi giỏ.');
         $this->redirect('/cart');
     }
 }
