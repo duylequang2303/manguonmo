@@ -2,75 +2,145 @@
 
 namespace App\Models;
 
-use App\Core\Model;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Order extends Model
 {
-    protected string $table = 'orders';
+    public const STATUS_PENDING = 'pending';
 
-    public function createWithItems(array $orderData, array $items): int
+    public const STATUS_CONFIRMED = 'confirmed';
+
+    public const STATUS_SHIPPING = 'shipping';
+
+    public const STATUS_COMPLETED = 'completed';
+
+    public const STATUS_CANCELLED = 'cancelled';
+
+    public const STATUS_LABELS = [
+        self::STATUS_PENDING => 'Chờ xử lý',
+        self::STATUS_CONFIRMED => 'Đã xác nhận',
+        self::STATUS_SHIPPING => 'Đang giao',
+        self::STATUS_COMPLETED => 'Hoàn thành',
+        self::STATUS_CANCELLED => 'Đã hủy',
+    ];
+
+    /**
+     * Chỉ những bước chuyển trạng thái dưới đây là hợp lệ.
+     *
+     * @var array<string, list<string>>
+     */
+    public const TRANSITIONS = [
+        self::STATUS_PENDING => [self::STATUS_CONFIRMED, self::STATUS_CANCELLED],
+        self::STATUS_CONFIRMED => [self::STATUS_SHIPPING, self::STATUS_CANCELLED],
+        self::STATUS_SHIPPING => [self::STATUS_COMPLETED],
+        self::STATUS_COMPLETED => [],
+        self::STATUS_CANCELLED => [],
+    ];
+
+    public const PAYMENT_COD = 'cod';
+
+    public const PAYMENT_BANK = 'bank';
+
+    public const PAYMENT_LABELS = [
+        self::PAYMENT_COD => 'Thanh toán khi nhận hàng (COD)',
+        self::PAYMENT_BANK => 'Chuyển khoản ngân hàng',
+    ];
+
+    /**
+     * Phí vận chuyển cố định, miễn phí từ 1.000.000 đ.
+     */
+    public const SHIPPING_FEE = 30000;
+
+    public const FREE_SHIPPING_FROM = 1000000;
+
+    protected $fillable = [
+        'user_id',
+        'customer_name',
+        'phone',
+        'address',
+        'note',
+        'total',
+        'shipping_fee',
+        'payment_method',
+        'status',
+    ];
+
+    protected function casts(): array
     {
-        $this->db->beginTransaction();
-        try {
-            $orderId = $this->create($orderData);
+        return [
+            'total' => 'decimal:2',
+            'shipping_fee' => 'decimal:2',
+        ];
+    }
 
-            $stmt = $this->db->prepare(
-                'INSERT INTO order_items (order_id, product_id, product_name, price, qty, subtotal)
-                 VALUES (:order_id, :product_id, :product_name, :price, :qty, :subtotal)'
-            );
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
 
-            foreach ($items as $item) {
-                $stmt->execute([
-                    'order_id' => $orderId,
-                    'product_id' => $item['id'],
-                    'product_name' => $item['name'],
-                    'price' => $item['price'],
-                    'qty' => $item['qty'],
-                    'subtotal' => $item['price'] * $item['qty'],
-                ]);
-            }
+    public function items(): HasMany
+    {
+        return $this->hasMany(OrderItem::class);
+    }
 
-            $this->db->commit();
-            return $orderId;
-        } catch (\Throwable $e) {
-            $this->db->rollBack();
-            throw $e;
+    public static function shippingFeeFor(float $subtotal): float
+    {
+        return $subtotal >= self::FREE_SHIPPING_FROM ? 0.0 : (float) self::SHIPPING_FEE;
+    }
+
+    public function getCodeAttribute(): string
+    {
+        return 'DH'.str_pad((string) $this->id, 5, '0', STR_PAD_LEFT);
+    }
+
+    public function getSubtotalAttribute(): float
+    {
+        return (float) $this->items->sum('subtotal');
+    }
+
+    public function getStatusLabelAttribute(): string
+    {
+        return self::STATUS_LABELS[$this->status] ?? $this->status;
+    }
+
+    public function getPaymentMethodLabelAttribute(): string
+    {
+        return self::PAYMENT_LABELS[$this->payment_method] ?? $this->payment_method;
+    }
+
+    /**
+     * Các trạng thái được phép chuyển tới từ trạng thái hiện tại.
+     *
+     * @return array<string, string>
+     */
+    public function nextStatuses(): array
+    {
+        $allowed = self::TRANSITIONS[$this->status] ?? [];
+
+        return collect($allowed)
+            ->mapWithKeys(fn (string $status): array => [$status => self::STATUS_LABELS[$status]])
+            ->all();
+    }
+
+    public function canTransitionTo(string $status): bool
+    {
+        return in_array($status, self::TRANSITIONS[$this->status] ?? [], true);
+    }
+
+    public function getCanBeCancelledAttribute(): bool
+    {
+        return $this->status === self::STATUS_PENDING;
+    }
+
+    /**
+     * Hoàn lại số lượng vào kho khi đơn bị hủy.
+     */
+    public function restoreStock(): void
+    {
+        foreach ($this->items as $item) {
+            Product::whereKey($item->product_id)->increment('quantity', $item->qty);
         }
-    }
-
-    public function itemsOf(int $orderId): array
-    {
-        $stmt = $this->db->prepare('SELECT * FROM order_items WHERE order_id = :id');
-        $stmt->execute(['id' => $orderId]);
-        return $stmt->fetchAll();
-    }
-
-    public function byUser(int $userId): array
-    {
-        $stmt = $this->db->prepare('SELECT * FROM orders WHERE user_id = :user_id ORDER BY id DESC');
-        $stmt->execute(['user_id' => $userId]);
-        return $stmt->fetchAll();
-    }
-
-    public function allWithUser(): array
-    {
-        $sql = 'SELECT o.*, u.name AS customer_name, u.email AS customer_email
-                FROM orders o
-                LEFT JOIN users u ON u.id = o.user_id
-                ORDER BY o.id DESC';
-        return $this->db->query($sql)->fetchAll();
-    }
-
-    public function findWithUser(int $id): ?array
-    {
-        $stmt = $this->db->prepare(
-            'SELECT o.*, u.name AS customer_name, u.email AS customer_email
-             FROM orders o
-             LEFT JOIN users u ON u.id = o.user_id
-             WHERE o.id = :id LIMIT 1'
-        );
-        $stmt->execute(['id' => $id]);
-        $row = $stmt->fetch();
-        return $row ?: null;
     }
 }

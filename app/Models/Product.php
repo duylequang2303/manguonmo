@@ -2,76 +2,86 @@
 
 namespace App\Models;
 
-use App\Core\Model;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Product extends Model
 {
-    protected string $table = 'products';
+    /**
+     * Ngưỡng cảnh báo sắp hết hàng.
+     */
+    public const LOW_STOCK_THRESHOLD = 5;
 
-    public function allWithCategory(): array
+    protected $fillable = [
+        'category_id',
+        'name',
+        'description',
+        'price',
+        'quantity',
+        'image',
+        'status',
+    ];
+
+    protected function casts(): array
     {
-        $sql = 'SELECT p.*, c.name AS category_name
-                FROM products p
-                LEFT JOIN categories c ON c.id = p.category_id
-                ORDER BY p.id DESC';
-        return $this->db->query($sql)->fetchAll();
-    }
-
-    public function paginate(int $page = 1, int $perPage = 8, ?int $categoryId = null, string $keyword = ''): array
-    {
-        $offset = ($page - 1) * $perPage;
-        $where = ['p.status = 1'];
-        $params = [];
-
-        if ($categoryId) {
-            $where[] = 'p.category_id = :category_id';
-            $params['category_id'] = $categoryId;
-        }
-
-        if ($keyword !== '') {
-            $where[] = '(p.name LIKE :keyword OR p.description LIKE :keyword)';
-            $params['keyword'] = '%' . $keyword . '%';
-        }
-
-        $whereSql = implode(' AND ', $where);
-
-        $countStmt = $this->db->prepare("SELECT COUNT(*) FROM products p WHERE {$whereSql}");
-        $countStmt->execute($params);
-        $total = (int) $countStmt->fetchColumn();
-
-        $sql = "SELECT p.*, c.name AS category_name
-                FROM products p
-                LEFT JOIN categories c ON c.id = p.category_id
-                WHERE {$whereSql}
-                ORDER BY p.id DESC
-                LIMIT :limit OFFSET :offset";
-        $stmt = $this->db->prepare($sql);
-        foreach ($params as $key => $value) {
-            $stmt->bindValue(':' . $key, $value);
-        }
-        $stmt->bindValue(':limit', $perPage, \PDO::PARAM_INT);
-        $stmt->bindValue(':offset', $offset, \PDO::PARAM_INT);
-        $stmt->execute();
-
         return [
-            'items' => $stmt->fetchAll(),
-            'total' => $total,
-            'page' => $page,
-            'per_page' => $perPage,
-            'last_page' => max(1, (int) ceil($total / $perPage)),
+            'price' => 'decimal:2',
+            'quantity' => 'integer',
+            'status' => 'boolean',
         ];
     }
 
-    public function findWithCategory(int $id): ?array
+    public function category(): BelongsTo
     {
-        $stmt = $this->db->prepare(
-            'SELECT p.*, c.name AS category_name
-             FROM products p
-             LEFT JOIN categories c ON c.id = p.category_id
-             WHERE p.id = :id LIMIT 1'
-        );
-        $stmt->execute(['id' => $id]);
-        $row = $stmt->fetch();
-        return $row ?: null;
+        return $this->belongsTo(Category::class);
+    }
+
+    public function orderItems(): HasMany
+    {
+        return $this->hasMany(OrderItem::class);
+    }
+
+    /**
+     * Ảnh sản phẩm (dùng ảnh mặc định khi chưa upload).
+     */
+    public function getImageUrlAttribute(): string
+    {
+        return $this->image
+            ? asset('storage/'.$this->image)
+            : asset('assets/images/product-placeholder.svg');
+    }
+
+    public function getIsInStockAttribute(): bool
+    {
+        return $this->quantity > 0;
+    }
+
+    public function getIsLowStockAttribute(): bool
+    {
+        return $this->quantity > 0 && $this->quantity <= self::LOW_STOCK_THRESHOLD;
+    }
+
+    public function scopeActive(Builder $query): Builder
+    {
+        return $query->where('status', true);
+    }
+
+    public function scopeLowStock(Builder $query): Builder
+    {
+        return $query->where('quantity', '<=', self::LOW_STOCK_THRESHOLD);
+    }
+
+    public function scopeSearch(Builder $query, ?string $keyword): Builder
+    {
+        if (blank($keyword)) {
+            return $query;
+        }
+
+        return $query->where(function (Builder $query) use ($keyword) {
+            $query->where('name', 'like', '%'.$keyword.'%')
+                ->orWhere('description', 'like', '%'.$keyword.'%');
+        });
     }
 }

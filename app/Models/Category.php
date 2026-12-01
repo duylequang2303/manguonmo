@@ -2,15 +2,32 @@
 
 namespace App\Models;
 
-use App\Core\Model;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Category extends Model
 {
-    protected string $table = 'categories';
+    protected $fillable = [
+        'name',
+        'slug',
+        'status',
+    ];
 
-    public function allActive(): array
+    protected function casts(): array
     {
-        $stmt = $this->db->query('SELECT * FROM categories WHERE status = 1 ORDER BY name ASC');
-        return $stmt->fetchAll();
+        return [
+            'status' => 'boolean',
+        ];
+    }
+
+    public function products(): HasMany
+    {
+        return $this->hasMany(Product::class);
+    }
+
+    public function scopeActive(Builder $query): Builder
+    {
+        return $query->where('status', true);
     }
 }
