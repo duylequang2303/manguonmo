@@ -32,8 +32,10 @@ return [
 
         'local' => [
             'driver' => 'local',
+            // Tắt route `storage/{path}` mặc định của framework để nhường cho route phục vụ
+            // ảnh sản phẩm trong storage/app/public (xem App\Http\Controllers\StorageFileController).
             'root' => storage_path('app/private'),
-            'serve' => true,
+            'serve' => false,
             'throw' => false,
             'report' => false,
         ],

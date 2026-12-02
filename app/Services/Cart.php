@@ -8,7 +8,7 @@ use Illuminate\Validation\ValidationException;
 
 class Cart
 {
-    private const SESSION_KEY = 'cart';
+    public const SESSION_KEY = 'cart';
 
     /**
      * Giỏ hàng đã đồng bộ với dữ liệu sản phẩm hiện tại (giá, tồn kho, trạng thái).

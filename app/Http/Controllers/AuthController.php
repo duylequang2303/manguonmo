@@ -83,11 +83,18 @@ class AuthController extends Controller
 
     public function logout(Request $request): RedirectResponse
     {
+        $cart = (array) $request->session()->get(Cart::SESSION_KEY, []);
+
         Auth::logout();
+
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        // Giỏ hàng được giữ lại sau khi đăng xuất, giống hành vi cũ.
+        // Giỏ hàng lưu trong session nên invalidate() sẽ xoá mất, phải đưa lại vào session mới.
+        if ($cart !== []) {
+            $request->session()->put(Cart::SESSION_KEY, $cart);
+        }
+
         $request->session()->flash('success', 'Đã đăng xuất.');
 
         return redirect()->route('home');

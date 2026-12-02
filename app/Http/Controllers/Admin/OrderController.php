@@ -17,14 +17,20 @@ class OrderController extends Controller
         $status = (string) $request->query('status', '');
         $keyword = trim((string) $request->query('q'));
 
+        // Mã hiển thị DH00007 chỉ là id 7 được format, nên phải tách số để tìm theo id.
+        $orderId = preg_match('/^(?:dh)?\s*0*(\d+)$/i', $keyword, $matches) ? (int) $matches[1] : null;
+
         $orders = Order::with('user')
             ->withCount('items')
             ->when(array_key_exists($status, Order::STATUS_LABELS), fn ($query) => $query->where('status', $status))
-            ->when($keyword !== '', function ($query) use ($keyword) {
-                $query->where(function ($query) use ($keyword) {
+            ->when($keyword !== '', function ($query) use ($keyword, $orderId) {
+                $query->where(function ($query) use ($keyword, $orderId) {
                     $query->where('customer_name', 'like', '%'.$keyword.'%')
-                        ->orWhere('phone', 'like', '%'.$keyword.'%')
-                        ->orWhere('id', $keyword);
+                        ->orWhere('phone', 'like', '%'.$keyword.'%');
+
+                    if ($orderId !== null) {
+                        $query->orWhere('id', $orderId);
+                    }
                 });
             })
             ->latest('id')
