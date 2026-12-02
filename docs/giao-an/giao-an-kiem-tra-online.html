@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Giáo án kiểm tra online - ShopOnline</title>
+<style>
+  @page { size: A4; margin: 11mm 11mm 12mm; }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0;
+    font-family: "DejaVu Sans", "Noto Sans", Arial, sans-serif;
+    font-size: 9.5pt; line-height: 1.44; color: #0f172a;
+    background: #fff;
+  }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+
+  h1 { font-size: 22pt; line-height: 1.2; margin: 0 0 6pt; color: #0b1220; }
+  h2 { font-size: 13.6pt; margin: 0 0 6pt; color: #0b1220; display: flex; align-items: center; gap: 6pt; }
+  h3 { font-size: 10.3pt; margin: 7pt 0 3pt; color: #1d4ed8; }
+  p { margin: 0 0 5pt; }
+  ul, ol { margin: 0 0 6pt; padding-left: 15pt; }
+  li { margin-bottom: 1.8pt; }
+  small { font-size: 8.4pt; color: #64748b; }
+
+  /* khung trang bìa */
+  .cover {
+    height: 268mm; display: flex; flex-direction: column; justify-content: space-between;
+    background: linear-gradient(160deg, #0b1220 0%, #12224a 55%, #1d4ed8 100%);
+    color: #fff; padding: 16mm 14mm; border-radius: 4mm;
+  }
+  .cover .brand { display: flex; align-items: center; gap: 8pt; font-size: 13pt; font-weight: 700; letter-spacing: .3pt; }
+  .cover .mark {
+    width: 12mm; height: 12mm; border-radius: 3.5mm; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(150deg, #06b6d4, #2563eb); font-size: 15pt;
+  }
+  .cover h1 { color: #fff; font-size: 30pt; margin: 0 0 8pt; }
+  .cover .sub { color: #bfdbfe; font-size: 13pt; margin-bottom: 14pt; }
+  .cover .card {
+    background: rgba(255,255,255,.09); border: 1px solid rgba(191,219,254,.28);
+    border-radius: 3mm; padding: 9pt 11pt; font-size: 10pt; color: #e2e8f0;
+  }
+  .cover .card b { color: #fff; }
+  .cover .foot { font-size: 9pt; color: #93c5fd; margin-top: 10pt; }
+
+  /* khối nội dung */
+  .box { border: 1px solid #dbe3ee; border-radius: 2.4mm; padding: 6.5pt 9pt; background: #fff; margin-bottom: 5.5pt; }
+  .box.tint { background: #f6f9ff; border-color: #d7e4ff; }
+  .box.warn { background: #fffaf0; border-color: #fde3b0; }
+  .box.tip  { background: #f2fdf6; border-color: #bbf0cd; }
+  .box.dark { background: #0b1220; border-color: #0b1220; color: #dbeafe; }
+  .step-list { counter-reset: s; list-style: none; padding-left: 0; }
+  .step-list li { counter-increment: s; position: relative; padding-left: 20pt; margin-bottom: 4pt; }
+  .step-list li::before {
+    content: counter(s); position: absolute; left: 0; top: .4pt;
+    width: 13pt; height: 13pt; border-radius: 50%; background: #2563eb; color: #fff;
+    font-size: 8.2pt; font-weight: 700; display: flex; align-items: center; justify-content: center;
+  }
+
+  /* chip + nhãn */
+  .chips { display: flex; flex-wrap: wrap; gap: 4pt; margin-bottom: 6pt; }
+  .chip {
+    font-family: "DejaVu Sans Mono", monospace; font-size: 7.9pt;
+    background: #eef4ff; color: #1d4ed8; border: 1px solid #cfe0ff;
+    border-radius: 1.8mm; padding: 1.4pt 4.5pt;
+  }
+  .chip.gray { background: #f1f5f9; color: #334155; border-color: #e2e8f0; }
+  .pill { display: inline-block; font-size: 8.2pt; font-weight: 700; padding: 1.5pt 6pt; border-radius: 999px; }
+  .pill.ok { background: #dcfce7; color: #166534; }
+  .pill.bad { background: #fee2e2; color: #991b1b; }
+  .pill.info { background: #dbeafe; color: #1d4ed8; }
+  .pill.warn { background: #fef3c7; color: #92400e; }
+
+  /* luồng mũi tên */
+  .flow { display: flex; align-items: stretch; flex-wrap: wrap; gap: 4pt; margin: 6pt 0 8pt; }
+  .flow .n {
+    border: 1px solid #cfe0ff; background: #f6f9ff; border-radius: 2mm;
+    padding: 3pt 6pt; font-size: 8.2pt; color: #1e293b; flex: 0 1 auto;
+  }
+  .flow .n b { color: #1d4ed8; display: block; font-size: 8pt; }
+  .flow .a { align-self: center; color: #2563eb; font-weight: 700; font-size: 12pt; }
+
+  /* ảnh minh hoạ */
+  figure { margin: 0 0 5.5pt; }
+  figure img {
+    width: 100%; display: block; border: 1px solid #d7dfea; border-radius: 2.4mm;
+    box-shadow: 0 1px 3px rgba(15,23,42,.08);
+  }
+  figcaption { font-size: 8.2pt; color: #64748b; margin-top: 3pt; }
+  .shot-sm img { border-radius: 2mm; }
+  /* anh chup ca trang (rat cao): cat phan tren cho vua 1 trang A4 */
+  .shot-tall img { height: 116mm; width: 100%; object-fit: cover; object-position: top; }
+  .two { display: flex; gap: 8pt; }
+  .two > * { flex: 1 1 0; min-width: 0; }
+
+  /* code */
+  pre {
+    margin: 0 0 5pt; padding: 6pt 8pt; background: #0b1220; color: #e2e8f0;
+    border-radius: 2.2mm; font-family: "DejaVu Sans Mono", monospace;
+    font-size: 7.5pt; line-height: 1.4; white-space: pre-wrap; word-break: break-word;
+  }
+  pre .c { color: #7dd3fc; }      /* chú thích */
+  pre .k { color: #fca5a5; }      /* từ khoá */
+  pre .s { color: #86efac; }      /* chuỗi */
+  code.inl {
+    font-family: "DejaVu Sans Mono", monospace; font-size: 8.5pt;
+    background: #eef2f7; border-radius: 1.4mm; padding: .5pt 3pt; color: #b91c1c;
+  }
+
+  /* bảng */
+  table { width: 100%; border-collapse: collapse; font-size: 8.2pt; margin-bottom: 5.5pt; }
+  th, td { border: 1px solid #dbe3ee; padding: 2.6pt 4.5pt; text-align: left; vertical-align: top; }
+  th { background: #eef4ff; color: #1e3a8a; font-size: 8.1pt; }
+  td code { font-family: "DejaVu Sans Mono", monospace; font-size: 8pt; color: #b91c1c; }
+
+  /* hỏi đáp */
+  .qa { border-left: 3pt solid #2563eb; background: #f8fafc; padding: 4pt 7pt; margin-bottom: 4pt; border-radius: 0 2mm 2mm 0; }
+  .qa .q { font-weight: 700; color: #0b1220; }
+  .qa .a { color: #334155; }
+  .qa .a::before { content: "↳ "; color: #2563eb; font-weight: 700; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 5pt; }
+  .legend span { font-size: 8.2pt; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 1.8mm; padding: 1.8pt 5pt; }
+  .kicker { font-size: 8.4pt; text-transform: uppercase; letter-spacing: .08em; color: #2563eb; font-weight: 700; margin-bottom: 2pt; }
+  .note { font-size: 8.6pt; color: #475569; }
+  .big { font-size: 11pt; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- ================= 01 - BÌA ================= -->
+<section class="page">
+  <div class="cover">
+    <div>
+      <div class="brand"><span class="mark">🛍️</span> ShopOnline</div>
+    </div>
+
+    <div>
+      <div class="kicker" style="color:#7dd3fc">Giáo án ôn tập · kiểm tra online</div>
+      <h1>Hiểu &amp; bảo vệ<br>website bán hàng<br>trong 30 phút</h1>
+      <div class="sub">Từ "em chưa biết gì" ➜ "em giải thích được từng dòng code"</div>
+
+      <div class="card">
+        <p style="margin:0 0 4pt"><b>🌐 Website demo:</b> https://shopbanhang.fwh.is</p>
+        <p style="margin:0 0 4pt"><b>💻 Mã nguồn:</b> https://github.com/duylequang2303/manguonmo</p>
+        <p style="margin:0"><b>🧰 Công nghệ:</b> Laravel 12 · PHP 8.2 · MySQL · Bootstrap 5 · Blade · Bootstrap Icons</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="card" style="background:rgba(6,182,212,.14); border-color:rgba(125,211,252,.4)">
+        <p style="margin:0 0 3pt"><b>📚 Tài liệu này gồm 22 trang, 4 phần:</b></p>
+        <p style="margin:0 0 2pt">① Cài đặt &amp; chạy web trên máy của bạn (trang 3–4)</p>
+        <p style="margin:0 0 2pt">② 11 chức năng: bấm gì ➜ code ở đâu ➜ chạy thế nào (trang 5–15)</p>
+        <p style="margin:0 0 2pt">③ 4 lỗi đã sửa – câu chuyện để kể với thầy (trang 16–17)</p>
+        <p style="margin:0">④ Cơ sở dữ liệu, kịch bản demo, 15 câu hỏi – đáp (trang 18–22)</p>
+      </div>
+      <div class="foot">In A4 trắng đen vẫn đọc tốt · Dùng kèm điện thoại để mở ảnh màu nếu cần.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 - MỤC LỤC + KÝ HIỆU ================= -->
+<section class="page">
+  <h2>🧭 Trang này để làm gì?</h2>
+  <p>Buổi kiểm tra online thầy sẽ hỏi: <i>"Chức năng này em làm thế nào? Code nằm ở đâu? Vì sao chạy được?"</i>
+  Trang này dạy bạn <b>trả lời đúng 3 câu đó</b> cho mọi chức năng của web.</p>
+
+  <div class="box tip">
+    <p class="big" style="margin:0 0 3pt">🎯 Hiểu trong 1 phút: web này chỉ có 4 câu chuyện</p>
+    <ul style="margin:0">
+      <li>👤 <b>Khách</b> xem sản phẩm ➜ bỏ vào giỏ ➜ đặt hàng.</li>
+      <li>🧾 <b>Đơn hàng</b> sinh ra ➜ kho bị trừ ➜ khách huỷ thì kho được cộng lại.</li>
+      <li>🛠️ <b>Admin</b> quản lý loại – sản phẩm – đơn hàng.</li>
+      <li>🔐 <b>Tài khoản</b> quyết định ai được vào trang quản trị.</li>
+    </ul>
+  </div>
+
+  <h3>📖 Mục lục</h3>
+  <table>
+    <tr><th style="width:12mm">Trang</th><th>Nội dung</th><th style="width:52mm">Bạn cần nhớ</th></tr>
+    <tr><td>3</td><td>Cài đặt &amp; chạy web trên máy cá nhân</td><td>7 bước, chạy được là 50% điểm</td></tr>
+    <tr><td>4</td><td>Bản đồ dự án (MVC) + đọc route</td><td>Route ➜ Controller ➜ View ➜ Model</td></tr>
+    <tr><td>5–7</td><td>Trang chủ · Danh sách · Chi tiết sản phẩm</td><td>Đọc dữ liệu từ DB ra màn hình</td></tr>
+    <tr><td>8</td><td>Đăng ký · Đăng nhập</td><td>Validate + Auth + phân quyền</td></tr>
+    <tr><td>9</td><td>Giỏ hàng</td><td>Session + giới hạn theo tồn kho</td></tr>
+    <tr><td>10–11</td><td>Đặt hàng · Huỷ đơn · Hoàn kho</td><td>Transaction + trạng thái đơn</td></tr>
+    <tr><td>12–15</td><td>Admin: tổng quan, loại, sản phẩm, đơn hàng</td><td>CRUD + upload ảnh + tìm theo mã</td></tr>
+    <tr><td>16–17</td><td>4 lỗi đã sửa</td><td>Câu chuyện "em đã gỡ lỗi thế nào"</td></tr>
+    <tr><td>18</td><td>Cơ sở dữ liệu 5 bảng</td><td>Quan hệ 1–nhiều</td></tr>
+    <tr><td>19</td><td>Bảng route</td><td>URL nào gọi hàm nào</td></tr>
+    <tr><td>20</td><td>Kịch bản demo 5 phút</td><td>Đọc theo là diễn được</td></tr>
+    <tr><td>21</td><td>15 câu hỏi thầy hay hỏi + đáp án</td><td>Học thuộc 5 câu đầu là đủ</td></tr>
+    <tr><td>22</td><td>Checklist trước giờ kiểm tra</td><td>Tick hết là tự tin</td></tr>
+  </table>
+
+  <h3>🔤 Ký hiệu dùng trong tài liệu</h3>
+  <div class="legend">
+    <span>➜ nghĩa là "tiếp theo / dẫn tới"</span>
+    <span>🧩 code ở file nào</span>
+    <span>⚙️ code chạy như thế nào</span>
+    <span>📸 ảnh chụp màn hình thật</span>
+    <span>🎤 câu để nói với thầy</span>
+    <span>⚠️ lỗi hay gặp</span>
+    <span>💡 mẹo nhớ nhanh</span>
+    <span>❓ thầy có thể hỏi</span>
+  </div>
+
+  <div class="box warn" style="margin-top:8pt">
+    <p style="margin:0"><b>⚠️ Quy tắc vàng khi trả lời:</b> đừng đọc code. Hãy nói theo công thức
+    <b>"Người dùng bấm … ➜ web gọi hàm … ➜ hàm này làm 3 việc … ➜ trả về màn hình …"</b>.
+    Nghe là thấy mình hiểu bài.</p>
+  </div>
+</section>
+
+<!-- ================= 03 - CÀI ĐẶT ================= -->
+<section class="page">
+  <h2>🧰 Mục 1 · Cài đặt &amp; chạy web trên máy của bạn</h2>
+  <p class="note">Yêu cầu của thầy: mỗi sinh viên cài trên 1 máy (máy cá nhân hoặc máy trường). Làm đúng 7 bước dưới đây là chạy được.</p>
+
+  <div class="box">
+    <p style="margin:0 0 4pt"><b>📦 Cần có trước:</b> XAMPP (có PHP 8.2+ và MySQL) · Composer · Git (hoặc tải file ZIP)</p>
+
+    <ol class="step-list">
+      <li><b>Lấy code về máy:</b> mở Terminal / Git Bash, chạy
+        <div class="chips" style="margin-top:3pt"><span class="chip">git clone https://github.com/duylequang2303/manguonmo.git repo</span></div>
+        Hoặc vào GitHub ➜ <b>Code</b> ➜ <b>Download ZIP</b> ➜ giải nén vào <code class="inl">C:\xampp\htdocs\repo</code>.</li>
+
+      <li><b>Cài thư viện PHP:</b> vào thư mục dự án, chạy <span class="chip">composer install</span>
+        <br><small>Đây là bước tải Laravel và các gói phụ thuộc vào thư mục <code class="inl">vendor/</code>.</small></li>
+
+      <li><b>Tạo file cấu hình:</b> copy <code class="inl">.env.example</code> thành <code class="inl">.env</code>
+        <div class="chips" style="margin-top:3pt"><span class="chip">cp .env.example .env</span><span class="chip">php artisan key:generate</span></div>
+        <small><code class="inl">key:generate</code> tạo APP_KEY – khoá mã hoá session, thiếu là web báo lỗi 500.</small></li>
+
+      <li><b>Bật MySQL trong XAMPP</b> (nút Start ở dòng MySQL), rồi tạo database tên <code class="inl">shop_online</code> bằng phpMyAdmin.</li>
+
+      <li><b>Trỏ web vào database:</b> sửa 4 dòng trong <code class="inl">.env</code>
+<pre>DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=shop_online
+DB_USERNAME=root
+DB_PASSWORD=</pre></li>
+
+      <li><b>Tạo bảng + dữ liệu mẫu:</b>
+        <div class="chips" style="margin-top:3pt"><span class="chip">php artisan migrate --seed</span></div>
+        <small>Lệnh này tạo 5 bảng: users, categories, products, orders, order_items và thêm 8 sản phẩm, 5 đơn, 3 tài khoản mẫu.</small></li>
+
+      <li><b>Cho ảnh sản phẩm hiển thị:</b> chạy <span class="chip">php artisan storage:link</span>
+        <br><small>Nếu Windows báo lỗi "symlink" thì <b>không sao</b> — web đã có sẵn route <code class="inl">/storage/{path}</code> để phục vụ ảnh (xem mục 16).</small></li>
+
+      <li><b>Chạy web:</b> <span class="chip">php artisan serve</span> ➜ mở <b>http://127.0.0.1:8000</b></li>
+    </ol>
+  </div>
+
+  <div class="two">
+    <div class="box tip">
+      <p style="margin:0 0 3pt"><b>🔑 Tài khoản demo</b></p>
+      <p style="margin:0 0 2pt">👑 Admin: <code class="inl">admin@shop.local</code> / <code class="inl">password</code></p>
+      <p style="margin:0">🙋 Khách: <code class="inl">customer@shop.local</code> / <code class="inl">password</code></p>
+    </div>
+    <div class="box warn">
+      <p style="margin:0 0 3pt"><b>⚠️ 3 lỗi cài đặt hay gặp</b></p>
+      <p style="margin:0 0 2pt">① Trắng trang / 500 ➜ chưa có <code class="inl">.env</code> hoặc chưa <code class="inl">key:generate</code>.</p>
+      <p style="margin:0 0 2pt">② "Access denied for user root" ➜ sai <code class="inl">DB_PASSWORD</code>.</p>
+      <p style="margin:0">③ Ảnh không hiện ➜ xem mục 16 (route <code class="inl">/storage</code>).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 - BẢN ĐỒ DỰ ÁN ================= -->
+<section class="page">
+  <h2>🗺️ Mục 2 · Bản đồ dự án: Laravel chạy một trang web thế nào?</h2>
+
+  <div class="box tint">
+    <p style="margin:0 0 4pt" class="big">🧠 Câu thần chú: <b>R – C – V – M</b></p>
+    <div class="flow">
+      <div class="n"><b>1. Người dùng</b>bấm / gõ URL<br><small>/products?q=iphone</small></div><span class="a">➜</span>
+      <div class="n"><b>2. Route</b>routes/web.php<br><small>"URL này giao cho ai?"</small></div><span class="a">➜</span>
+      <div class="n"><b>3. Controller</b>app/Http/Controllers<br><small>"Xử lý, tính toán"</small></div><span class="a">➜</span>
+      <div class="n"><b>4. Model</b>app/Models<br><small>"Lấy dữ liệu từ DB"</small></div><span class="a">➜</span>
+      <div class="n"><b>5. View (Blade)</b>resources/views<br><small>"Vẽ ra HTML"</small></div>
+    </div>
+    <p class="note" style="margin:0">Rồi View trả HTML về trình duyệt ➜ người dùng thấy trang. <b>Mọi chức năng trong web đều đi đúng con đường này.</b></p>
+  </div>
+
+  <h3>📁 Thư mục quan trọng (chỉ cần nhớ 8 chỗ)</h3>
+  <table>
+    <tr><th style="width:52mm">Thư mục / file</th><th>Nhiệm vụ</th><th style="width:46mm">Ví dụ trong web</th></tr>
+    <tr><td><code>routes/web.php</code></td><td>Khai báo URL ➜ hàm xử lý</td><td><code>/cart/add</code> ➜ <code>CartController@add</code></td></tr>
+    <tr><td><code>app/Http/Controllers/</code></td><td>Nhận request, xử lý logic</td><td><code>OrderController</code> đặt hàng</td></tr>
+    <tr><td><code>app/Http/Controllers/Admin/</code></td><td>Controller riêng cho quản trị</td><td><code>Admin\ProductController</code></td></tr>
+    <tr><td><code>app/Models/</code></td><td>Bảng trong DB + quan hệ + hàm phụ</td><td><code>Order::restoreStock()</code></td></tr>
+    <tr><td><code>app/Services/</code></td><td>Logic dùng lại nhiều nơi</td><td><code>Cart.php</code> – giỏ hàng</td></tr>
+    <tr><td><code>resources/views/</code></td><td>Giao diện (Blade – HTML + @if, @foreach)</td><td><code>products/index.blade.php</code></td></tr>
+    <tr><td><code>public/assets/</code></td><td>CSS, JS, font, ảnh tĩnh</td><td><code>css/style.css</code></td></tr>
+    <tr><td><code>database/</code></td><td>Migration (tạo bảng) + Seeder (dữ liệu mẫu)</td><td><code>seeders/DatabaseSeeder.php</code></td></tr>
+  </table>
+
+  <h3>🔎 Đọc một route &amp; ba lớp bảo vệ</h3>
+  <div class="two">
+    <div class="box">
+      <p style="margin:0 0 3pt"><b>🧩 Một route trông như thế này</b></p>
+<pre><span class="c">// routes/web.php</span>
+<span class="k">Route</span>::get(<span class="s">'/cart'</span>, [<span class="k">CartController</span>::class, <span class="s">'index'</span>])
+     -&gt;name(<span class="s">'cart.index'</span>);</pre>
+      <p class="note" style="margin:0">Đọc là: "Ai mở đường dẫn <b>/cart</b> thì gọi hàm <b>index()</b> trong <b>CartController</b>". Cái tên <code class="inl">cart.index</code> để trong code gọi <code class="inl">route('cart.index')</code> thay vì viết tay URL.</p>
+    </div>
+    <div class="box">
+      <p style="margin:0 0 3pt"><b>🔐 3 lớp bảo vệ (middleware)</b></p>
+      <p style="margin:0 0 2pt">① <code class="inl">guest</code> – chỉ người <b>chưa</b> đăng nhập mới vào /login.</p>
+      <p style="margin:0 0 2pt">② <code class="inl">auth</code> – phải đăng nhập mới xem /orders.</p>
+      <p style="margin:0">③ <code class="inl">admin</code> – <code class="inl">EnsureUserIsAdmin</code> kiểm tra <code class="inl">role == 'admin'</code>.</p>
+    </div>
+  </div>
+
+  <div class="box">
+    <p style="margin:0 0 3pt"><b>🧪 Bài tập đọc code 30 giây (thầy rất hay hỏi kiểu này)</b></p>
+    <table style="margin:0">
+      <tr><th style="width:58mm">Dòng code</th><th>Đọc thành lời</th></tr>
+      <tr><td><code>Route::get('/orders', [...])</code></td><td>Mở trang danh sách đơn của tôi (GET = mở trang)</td></tr>
+      <tr><td><code>Route::post('/cart/add', [...])</code></td><td>Gửi dữ liệu thêm vào giỏ (POST = gửi form)</td></tr>
+      <tr><td><code>middleware(['auth','admin'])</code></td><td>Phải đăng nhập <b>và</b> là admin mới vào được</td></tr>
+      <tr><td><code>->where('id', $orderId)</code></td><td>Lọc đúng 1 dòng theo id</td></tr>
+    </table>
+  </div>
+
+  <div class="box tip">
+    <p style="margin:0"><b>💡 Mẹo nhớ:</b> thầy hỏi "code ở đâu?" ➜ trả lời theo cặp: <b>URL</b> (routes/web.php) ➜ <b>hàm</b> (Controller) ➜ <b>giao diện</b> (views). Không bao giờ phải mở cả project đi tìm.</p>
+  </div>
+</section>
+
+<!-- ================= 05 - TRANG CHỦ ================= -->
+<section class="page">
+  <div class="kicker">Chức năng 1 / 11 · Trang chủ</div>
+  <h2>🏠 Trang chủ: 8 sản phẩm mới + 3 loại sản phẩm</h2>
+
+  <figure class="shot-tall">
+    <img src="../../screenshots/01-trang-chu.png" alt="Trang chủ">
+    <figcaption>📸 ① Logo + menu · ② Khung tìm kiếm · ③ Giỏ hàng (kèm số lượng) · ④ Hero giới thiệu · ⑤ Danh mục · ⑥ Sản phẩm mới nhất · ⑦ Footer</figcaption>
+  </figure>
+
+  <div class="flow">
+    <div class="n"><b>Bước 1</b>Mở <code class="inl">/</code></div><span class="a">➜</span>
+    <div class="n"><b>Bước 2</b><code class="inl">HomeController@index</code></div><span class="a">➜</span>
+    <div class="n"><b>Bước 3</b>Lấy 8 sản phẩm + 3 loại</div><span class="a">➜</span>
+    <div class="n"><b>Bước 4</b><code class="inl">home/index.blade.php</code> vẽ HTML</div>
+  </div>
+
+  <div class="two">
+    <div>
+      <h3>🧩 Code ở đâu</h3>
+      <div class="chips"><span class="chip">routes/web.php</span><span class="chip">app/Http/Controllers/HomeController.php</span><span class="chip">resources/views/home/index.blade.php</span></div>
+<pre><span class="c">// HomeController.php</span>
+<span class="k">public function</span> index(): <span class="k">View</span>
+{
+    <span class="k">return</span> view(<span class="s">'home.index'</span>, [
+        <span class="s">'products'</span> =&gt; <span class="k">Product</span>::with(<span class="s">'category'</span>)
+                        -&gt;active()          <span class="c">// chỉ SP đang bán</span>
+                        -&gt;latest(<span class="s">'id'</span>)
+                        -&gt;take(8)-&gt;get(),
+        <span class="s">'categories'</span> =&gt; <span class="k">Category</span>::active()
+                        -&gt;withCount([<span class="s">'products'</span>])
+                        -&gt;orderBy(<span class="s">'name'</span>)-&gt;get(),
+    ]);
+}</pre>
+    </div>
+    <div>
+      <h3>⚙️ Nó chạy thế nào (kể như truyện)</h3>
+      <ul>
+        <li><b>①</b> Mở trang chủ ➜ Laravel đọc route <code class="inl">/</code>.</li>
+        <li><b>②</b> Gọi <code class="inl">HomeController@index</code>.</li>
+        <li><b>③</b> <code class="inl">Product::active()</code> = thêm điều kiện <code class="inl">where status = 1</code> (chỉ hàng đang bán, hàng đã ẩn không hiện).</li>
+        <li><b>④</b> <code class="inl">latest('id')->take(8)</code> = lấy 8 sản phẩm mới nhất.</li>
+        <li><b>⑤</b> <code class="inl">withCount('products')</code> đếm mỗi loại có bao nhiêu sản phẩm ➜ hiện chữ "2 sản phẩm".</li>
+        <li><b>⑥</b> View dùng <code class="inl">@foreach ($products as $product)</code> lặp ra từng thẻ sản phẩm.</li>
+      </ul>
+
+      <div class="qa"><span class="q">❓ Thầy: "Sản phẩm đã ẩn thì ở đâu?"</span><br>
+      <span class="a">Nó vẫn nằm trong bảng products với <code class="inl">status = 0</code>. Mọi câu truy vấn ngoài web đều gọi <code class="inl">active()</code> nên không hiện ra. Admin vẫn thấy vì trang admin lấy <b>tất cả</b>.</span></div>
+    </div>
+  </div>
+
+  <div class="box tip" style="margin-top:6pt">
+    <p style="margin:0"><b>🎤 Câu để nói khi demo:</b> "Trang chủ lấy dữ liệu thật từ MySQL: 8 sản phẩm mới nhất và 3 loại sản phẩm, mỗi loại kèm số lượng sản phẩm. Ảnh lấy từ <code class="inl">storage/app/public/products</code> qua route <code class="inl">/storage</code>."</p>
+  </div>
+</section>
+
+<!-- ================= 06 - DANH SÁCH ================= -->
+<section class="page">
+  <div class="kicker">Chức năng 2 / 11 · Danh sách sản phẩm</div>
+  <h2>🔍 Tìm kiếm · Lọc theo loại · Sắp xếp · Phân trang</h2>
+
+  <figure class="shot-tall">
+    <img src="../../screenshots/02-danh-sach-san-pham.png" alt="Danh sách sản phẩm">
+    <figcaption>📸 ① Chip lọc theo loại · ② Ô tìm theo tên/mô tả · ③ Chọn sắp xếp · ④ Nút Lọc · ⑤ Lưới sản phẩm (3 cột)</figcaption>
+  </figure>
+
+  <div class="two">
+    <div>
+      <h3>🧩 Code ở đâu</h3>
+      <div class="chips"><span class="chip">ProductController@index</span><span class="chip">Product::scopeSearch</span><span class="chip">views/products/index.blade.php</span></div>
+<pre><span class="k">$products</span> = <span class="k">Product</span>::with(<span class="s">'category'</span>)
+    -&gt;active()
+    -&gt;when(<span class="k">$categoryId</span>, fn (<span class="k">$q</span>) =&gt;
+        <span class="k">$q</span>-&gt;where(<span class="s">'category_id'</span>, <span class="k">$categoryId</span>))
+    -&gt;search(<span class="k">$keyword</span>)          <span class="c">// tìm theo tên/mô tả</span>
+    -&gt;when(<span class="k">$sort</span> === <span class="s">'price_asc'</span>, fn (<span class="k">$q</span>) =&gt;
+        <span class="k">$q</span>-&gt;orderBy(<span class="s">'price'</span>))
+    -&gt;latest(<span class="s">'id'</span>)
+    -&gt;paginate(9)                 <span class="c">// 9 SP / trang</span>
+    -&gt;withQueryString();          <span class="c">// giữ ?q= khi sang trang</span></pre>
+    </div>
+    <div>
+      <h3>⚙️ Hoạt động</h3>
+      <ul>
+        <li><b>①</b> Gõ <code class="inl">iphone</code> ➜ bấm Lọc ➜ trình duyệt mở <code class="inl">/products?q=iphone</code>.</li>
+        <li><b>②</b> Controller đọc <code class="inl">$request-&gt;query('q')</code>.</li>
+        <li><b>③</b> <code class="inl">search()</code> trong Model thêm điều kiện <code class="inl">LIKE '%iphone%'</code> cho tên <b>hoặc</b> mô tả.</li>
+        <li><b>④</b> <code class="inl">when()</code> nghĩa là: "nếu có điều kiện thì mới thêm vào câu SQL" – gọn và an toàn.</li>
+        <li><b>⑤</b> <code class="inl">paginate(9)</code> tự chia trang: 8 sản phẩm ➜ 1 trang; 20 sản phẩm ➜ 3 trang.</li>
+      </ul>
+
+      <div class="qa"><span class="q">❓ "Vì sao dùng <code class="inl">when()</code> mà không viết if?"</span><br>
+      <span class="a">Để câu truy vấn viết liền mạch, dễ đọc; <code class="inl">when()</code> tự bỏ qua nếu điều kiện rỗng.</span></div>
+    </div>
+  </div>
+
+  <div class="box warn">
+    <p style="margin:0"><b>⚠️ Lỗi hay gặp:</b> <code class="inl">?sort=abc</code> (giá trị lạ) sẽ làm sắp xếp sai. Code đã chặn bằng
+    <code class="inl">if (! array_key_exists($sort, self::SORTS)) $sort = 'newest';</code> ➜ luôn có giá trị hợp lệ.</p>
+  </div>
+</section>
+
+<!-- ================= 07 - CHI TIẾT SP ================= -->
+<section class="page">
+  <div class="kicker">Chức năng 3 / 11 · Chi tiết sản phẩm</div>
+  <h2>📦 Một sản phẩm: ảnh lớn, tồn kho, chọn số lượng, sản phẩm cùng loại</h2>
+
+  <figure class="shot-tall">
+    <img src="../../screenshots/03-chi-tiet-san-pham.png" alt="Chi tiết sản phẩm">
+    <figcaption>📸 ① Breadcrumb (Trang chủ / Sản phẩm / …) · ② Ảnh lớn · ③ Giá + nhãn "Còn hàng" · ④ Tồn kho · ⑤ Ô số lượng · ⑥ Nút thêm giỏ · ⑦ Mô tả · ⑧ Sản phẩm cùng loại</figcaption>
+  </figure>
+
+  <div class="two">
+    <div>
+      <h3>🧩 Code ở đâu</h3>
+      <div class="chips"><span class="chip">ProductController@show</span><span class="chip">Product::getImageUrlAttribute</span></div>
+<pre><span class="c">// Route: /products/{product}</span>
+<span class="k">public function</span> show(<span class="k">Product</span> <span class="k">$product</span>): <span class="k">View</span>
+{
+    abort_unless(<span class="k">$product</span>-&gt;status, 404);  <span class="c">// SP ẩn ➜ 404</span>
+
+    <span class="k">return</span> view(<span class="s">'products.show'</span>, [
+        <span class="s">'product'</span> =&gt; <span class="k">$product</span>-&gt;load(<span class="s">'category'</span>),
+        <span class="s">'related'</span> =&gt; <span class="k">Product</span>::active()
+            -&gt;where(<span class="s">'category_id'</span>, <span class="k">$product</span>-&gt;category_id)
+            -&gt;whereKeyNot(<span class="k">$product</span>-&gt;id)
+            -&gt;take(4)-&gt;get(),
+    ]);
+}</pre>
+    </div>
+    <div>
+      <h3>⚙️ Điểm hay phải kể</h3>
+      <ul>
+        <li><b>①</b> <code class="inl">Route::get('/products/{product}')</code> ➜ Laravel <b>tự tìm</b> sản phẩm theo id. Gõ <code class="inl">/products/999</code> ➜ tự trả 404, không cần viết code tìm.</li>
+        <li><b>②</b> Tên gọi là <b>route model binding</b> – "URL có id, Laravel đưa luôn cả object".</li>
+        <li><b>③</b> Giá hiển thị qua helper <code class="inl">money()</code>: <code class="inl">8990000 ➜ 8.990.000 đ</code>.</li>
+        <li><b>④</b> Ảnh: <code class="inl">image_url</code> trả <code class="inl">/storage/products/…jpg</code>; nếu sản phẩm chưa có ảnh thì trả ảnh placeholder.</li>
+        <li><b>⑤</b> Ô số lượng có <code class="inl">max = tồn kho</code> nên không thể chọn nhiều hơn hàng có.</li>
+      </ul>
+
+      <div class="qa"><span class="q">❓ "Ảnh sản phẩm lưu ở đâu?"</span><br>
+      <span class="a">Trong <code class="inl">storage/app/public/products/</code>, DB chỉ lưu đường dẫn dạng chuỗi <code class="inl">products/ten-anh.jpg</code>.</span></div>
+    </div>
+  </div>
+
+  <div class="box tint" style="margin-top:5pt">
+    <p style="margin:0"><b>🎤 Demo 20 giây:</b> mở 1 sản phẩm ➜ chỉ vào "Tồn kho: 25" ➜ nói: "Con số này đọc trực tiếp từ cột <code class="inl">quantity</code> trong bảng products. Khi đặt hàng, cột này bị trừ đi, nên khách thấy tồn kho giảm ngay."</p>
+  </div>
+</section>
+
+<!-- ================= 08 - ĐĂNG KÝ / ĐĂNG NHẬP ================= -->
+<section class="page">
+  <div class="kicker">Chức năng 4 / 11 · Tài khoản</div>
+  <h2>🔐 Đăng ký · Đăng nhập · Phân quyền admin</h2>
+
+  <div class="two shot-sm">
+    <figure><img src="../../screenshots/05-dang-nhap.png" alt="Đăng nhập"><figcaption>Đăng nhập: email + mật khẩu, có thông báo lỗi tiếng Việt.</figcaption></figure>
+    <figure><img src="../../screenshots/06-dang-ky.png" alt="Đăng ký"><figcaption>Đăng ký: họ tên, email, SĐT, địa chỉ, mật khẩu nhập 2 lần.</figcaption></figure>
+  </div>
+
+  <div class="two">
+    <div>
+      <h3>🧩 Code</h3>
+      <div class="chips"><span class="chip">AuthController@login</span><span class="chip">AuthController@register</span><span class="chip">EnsureUserIsAdmin</span></div>
+<pre><span class="c">// Đăng nhập</span>
+<span class="k">if</span> (! <span class="k">Auth</span>::attempt(<span class="k">$credentials</span>)) {
+    <span class="k">throw</span> <span class="k">ValidationException</span>::withMessages([
+        <span class="s">'email'</span> =&gt; <span class="s">'Email hoặc mật khẩu không đúng.'</span>,
+    ]);
+}
+<span class="k">$request</span>-&gt;session()-&gt;regenerate();
+
+<span class="c">// Phân quyền: middleware admin</span>
+<span class="k">if</span> (! <span class="k">$request</span>-&gt;user()?-&gt;isAdmin()) {
+    abort(403);
+}</pre>
+    </div>
+    <div>
+      <h3>⚙️ Hoạt động</h3>
+      <ul>
+        <li><b>①</b> Form gửi lên, Laravel <b>validate</b>: email đúng dạng, mật khẩu ≥ 6 ký tự, nhập lại phải khớp, email chưa tồn tại.</li>
+        <li><b>②</b> Sai ➜ quay lại form kèm chữ đỏ tiếng Việt, <b>không mất dữ liệu đã gõ</b> (nhờ <code class="inl">old()</code>).</li>
+        <li><b>③</b> Đúng ➜ <code class="inl">Auth::attempt()</code> kiểm tra mật khẩu (đã băm bằng bcrypt trong DB).</li>
+        <li><b>④</b> <code class="inl">session()-&gt;regenerate()</code> đổi session id để chống đánh cắp phiên.</li>
+        <li><b>⑤</b> Admin đăng nhập ➜ chuyển thẳng <code class="inl">/admin</code>; khách ➜ về trang chủ.</li>
+      </ul>
+
+      <div class="qa"><span class="q">❓ "Làm sao chỉ admin vào được /admin?"</span><br>
+      <span class="a">Route nhóm <code class="inl">middleware(['auth','admin'])</code>; middleware <code class="inl">EnsureUserIsAdmin</code> xem cột <code class="inl">role</code>, không phải admin thì trả 403.</span></div>
+    </div>
+  </div>
+
+  <div class="box warn">
+    <p style="margin:0"><b>⚠️ Đừng nói sai:</b> mật khẩu <b>không</b> lưu dạng chữ thường. Trong DB cột <code class="inl">password</code> là chuỗi băm kiểu <code class="inl">$2y$12$…</code> – không thể đọc ngược lại.</p>
+  </div>
+</section>
+
+<!-- ================= 09 - GIỎ HÀNG ================= -->
+<section class="page">
+  <div class="kicker">Chức năng 5 / 11 · Giỏ hàng</div>
+  <h2>🛒 Giỏ hàng: thêm, sửa số lượng, xoá, giới hạn theo tồn kho</h2>
+
+  <div class="two shot-sm">
+    <figure><img src="../../screenshots/04-gio-hang-trong.png" alt="Giỏ trống"><figcaption>Giỏ trống: có hình minh hoạ + nút "Mua sắm ngay".</figcaption></figure>
+    <figure><img src="../../screenshots/08-gio-hang.png" alt="Giỏ có hàng"><figcaption>Giỏ có hàng: ② số lượng sửa được · ③ tạm tính · ④ phí ship · ⑤ tổng cộng.</figcaption></figure>
+  </div>
+
+  <div class="two">
+    <div>
+      <h3>🧩 Code: <code class="inl">app/Services/Cart.php</code></h3>
+<pre><span class="k">public function</span> add(<span class="k">Product</span> <span class="k">$product</span>, <span class="k">int</span> <span class="k">$qty</span> = 1): <span class="k">void</span>
+{
+    <span class="k">if</span> (<span class="k">$product</span>-&gt;quantity &lt; 1) {
+        <span class="k">throw</span> <span class="k">ValidationException</span>::withMessages([
+            <span class="s">'cart'</span> =&gt; <span class="s">'Sản phẩm này đã hết hàng.'</span>,
+        ]);
+    }
+
+    <span class="k">$cart</span> = <span class="k">$this</span>-&gt;raw();            <span class="c">// lấy từ session</span>
+    <span class="k">$current</span> = <span class="k">$cart</span>[<span class="k">$product</span>-&gt;id][<span class="s">'qty'</span>] ?? 0;
+    <span class="k">$newQty</span> = min(<span class="k">$current</span> + <span class="k">$qty</span>, <span class="k">$product</span>-&gt;quantity);
+
+    <span class="k">$cart</span>[<span class="k">$product</span>-&gt;id] = [ <span class="s">'id'</span> =&gt; <span class="k">$product</span>-&gt;id,
+        <span class="s">'name'</span> =&gt; <span class="k">$product</span>-&gt;name, <span class="s">'price'</span> =&gt; <span class="k">$product</span>-&gt;price,
+        <span class="s">'qty'</span> =&gt; <span class="k">$newQty</span> ];
+
+    <span class="k">$this</span>-&gt;save(<span class="k">$cart</span>);          <span class="c">// ghi lại vào session</span>
+}</pre>
+    </div>
+    <div>
+      <h3>⚙️ Hoạt động</h3>
+      <ul>
+        <li><b>①</b> Bấm "Thêm vào giỏ" ➜ POST <code class="inl">/cart/add</code> kèm <code class="inl">product_id</code>.</li>
+        <li><b>②</b> Giỏ <b>không</b> lưu vào DB mà lưu trong <b>session</b> (bộ nhớ tạm của trình duyệt/phía server).</li>
+        <li><b>③</b> <code class="inl">min($current + $qty, $product-&gt;quantity)</code> = không cho vượt tồn kho. Ví dụ kho còn 3, khách bấm thêm 100 ➜ giỏ chỉ có 3.</li>
+        <li><b>④</b> Trang giỏ hàng gọi <code class="inl">items()</code>: hàm này <b>đọc lại sản phẩm từ DB</b> để giá/tồn luôn mới; sản phẩm bị xoá hoặc hết hàng thì tự loại khỏi giỏ.</li>
+        <li><b>⑤</b> Số trên icon giỏ ở header = <code class="inl">$cart-&gt;count()</code>.</li>
+      </ul>
+
+      <div class="qa"><span class="q">❓ "Giỏ hàng mất khi tắt máy không?"</span><br>
+      <span class="a">Không, vì session được lưu ở server (file). Nhưng nếu xoá cookie trình duyệt thì giỏ sẽ mất – đó là lý do nhóm giữ giỏ qua cả khi đăng xuất (mục 17).</span></div>
+
+      <div class="box tint" style="margin:0">
+        <p style="margin:0 0 3pt"><b>🧪 Thử nhanh 3 bước</b></p>
+        <p style="margin:0 0 2pt">① Thêm 1 món có kho 3 vào giỏ, sửa số lượng thành <b>100</b> ➜ web tự về <b>3</b>.</p>
+        <p style="margin:0 0 2pt">② Bấm <b>Xoá</b> 1 món ➜ badge trên header giảm theo.</p>
+        <p style="margin:0">③ Thêm 2 món ➜ mở tab ẩn danh (Ctrl+Shift+N) ➜ giỏ <b>trống</b>, vì mỗi trình duyệt 1 phiên riêng.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 10 - ĐẶT HÀNG ================= -->
+<section class="page">
+  <div class="kicker">Chức năng 6 / 11 · Đặt hàng</div>
+  <h2>🧾 Thanh toán: kiểm tra tồn kho ➜ tạo đơn ➜ trừ kho</h2>
+
+  <figure class="shot-tall">
+    <img src="../../screenshots/09-thanh-toan.png" alt="Thanh toán">
+    <figcaption>📸 ① Thông tin người nhận (tự điền từ tài khoản) · ② Địa chỉ · ③ Ghi chú · ④ Chọn COD / chuyển khoản · ⑤ Tóm tắt đơn · ⑥ Nút Đặt hàng</figcaption>
+  </figure>
+
+  <div class="two">
+    <div>
+      <h3>🧩 Code: <code class="inl">OrderController@place</code></h3>
+<pre><span class="k">$order</span> = <span class="k">DB</span>::transaction(<span class="k">function</span> () <span class="k">use</span> (<span class="k">$data</span>, <span class="k">$items</span>) {
+    <span class="k">$products</span> = <span class="k">Product</span>::whereIn(<span class="s">'id'</span>, array_keys(<span class="k">$items</span>))
+        -&gt;lockForUpdate()-&gt;get();        <span class="c">// khoá dòng, chống tranh chấp</span>
+
+    <span class="k">foreach</span> (<span class="k">$items</span> <span class="k">as</span> <span class="k">$item</span>) {
+        <span class="k">if</span> (<span class="k">$product</span>-&gt;quantity &lt; <span class="k">$item</span>[<span class="s">'qty'</span>]) {
+            <span class="k">throw</span> <span class="k">ValidationException</span>::withMessages([...]);
+        }
+        <span class="k">$subtotal</span> += <span class="k">$price</span> * <span class="k">$item</span>[<span class="s">'qty'</span>];
+    }
+
+    <span class="k">$order</span> = <span class="k">Order</span>::create([... <span class="s">'status'</span> =&gt; <span class="s">'pending'</span>]);
+    <span class="k">$order</span>-&gt;items()-&gt;createMany(<span class="k">$lines</span>);
+    <span class="k">$product</span>-&gt;decrement(<span class="s">'quantity'</span>, <span class="k">$item</span>[<span class="s">'qty'</span>]);
+});
+<span class="k">$this</span>-&gt;cart-&gt;clear();</pre>
+    </div>
+    <div>
+      <h3>⚙️ Hoạt động (5 bước)</h3>
+      <ul>
+        <li><b>①</b> Kiểm tra form: tên, SĐT (10 số), địa chỉ, phương thức thanh toán.</li>
+        <li><b>②</b> Mở <b>transaction</b>: hoặc làm xong hết, hoặc huỷ hết – không có chuyện "đơn tạo rồi mà kho chưa trừ".</li>
+        <li><b>③</b> <code class="inl">lockForUpdate()</code> giữ dòng sản phẩm lại, để 2 khách mua cùng lúc không bán quá số lượng.</li>
+        <li><b>④</b> Tạo <code class="inl">orders</code> + các dòng <code class="inl">order_items</code> (lưu <b>tên và giá tại lúc mua</b>, để sau này admin đổi giá không làm sai đơn cũ).</li>
+        <li><b>⑤</b> <code class="inl">decrement('quantity')</code> trừ kho, <code class="inl">cart-&gt;clear()</code> xoá giỏ, chuyển tới trang chi tiết đơn.</li>
+      </ul>
+
+      <div class="qa"><span class="q">❓ "Mã đơn DH00005 ở đâu ra?"</span><br>
+      <span class="a">Không phải cột trong DB. Model sinh ra: <code class="inl">'DH' . str_pad($id, 5, '0')</code> ➜ id 5 thành DH00005.</span></div>
+    </div>
+  </div>
+
+  <div class="box tip">
+    <p style="margin:0"><b>💰 Phí vận chuyển:</b> dưới 1.000.000 đ ➜ 30.000 đ; từ 1.000.000 đ ➜ miễn phí. Công thức nằm ở <code class="inl">Order::shippingFeeFor()</code>.</p>
+  </div>
+</section>
+
+<!-- ================= 11 - ĐƠN HÀNG + HUỶ ================= -->
+<section class="page">
+  <div class="kicker">Chức năng 7 / 11 · Đơn của tôi</div>
+  <h2>📋 Xem đơn · Theo dõi trạng thái · Huỷ đơn &amp; hoàn kho</h2>
+
+  <div class="two shot-sm">
+    <figure><img src="../../screenshots/10-don-hang-cua-toi.png" alt="Đơn của tôi"><figcaption>Danh sách đơn: mã, ngày, số sản phẩm, tổng tiền, trạng thái màu.</figcaption></figure>
+    <figure><img src="../../screenshots/11-chi-tiet-don-hang.png" alt="Chi tiết đơn"><figcaption>Chi tiết: timeline 4 bước, thông tin nhận hàng, bảng sản phẩm, tổng tiền.</figcaption></figure>
+  </div>
+
+  <div class="two">
+    <div>
+      <h3>🧩 Code: trạng thái &amp; hoàn kho</h3>
+<pre><span class="c">// Order.php – chỉ được đi theo 1 chiều</span>
+<span class="k">const</span> TRANSITIONS = [
+  <span class="s">'pending'</span>   =&gt; [<span class="s">'confirmed'</span>, <span class="s">'cancelled'</span>],
+  <span class="s">'confirmed'</span> =&gt; [<span class="s">'shipping'</span>, <span class="s">'cancelled'</span>],
+  <span class="s">'shipping'</span>  =&gt; [<span class="s">'completed'</span>],
+  <span class="s">'completed'</span> =&gt; [],
+  <span class="s">'cancelled'</span> =&gt; [],
+];
+
+<span class="k">public function</span> restoreStock(): <span class="k">void</span>
+{
+    <span class="k">foreach</span> (<span class="k">$this</span>-&gt;items <span class="k">as</span> <span class="k">$item</span>) {
+        <span class="k">Product</span>::whereKey(<span class="k">$item</span>-&gt;product_id)
+            -&gt;increment(<span class="s">'quantity'</span>, <span class="k">$item</span>-&gt;qty);
+    }
+}</pre>
+    </div>
+    <div>
+      <h3>⚙️ Hoạt động</h3>
+      <ul>
+        <li><b>①</b> Vào <code class="inl">/orders</code> ➜ chỉ thấy đơn <b>của chính mình</b>: <code class="inl">auth()-&gt;user()-&gt;orders()</code>.</li>
+        <li><b>②</b> Bấm "Chi tiết" ➜ timeline vẽ theo trạng thái: bước đã qua tô xanh, bước hiện tại có vòng sáng.</li>
+        <li><b>③</b> Nút "Huỷ đơn" chỉ hiện khi đơn <b>Chờ xử lý</b> và đúng là đơn của mình.</li>
+        <li><b>④</b> Huỷ ➜ <code class="inl">status = cancelled</code> + <code class="inl">restoreStock()</code> cộng lại số lượng vào kho.</li>
+        <li><b>⑤</b> Không thể "nhảy cóc": đơn Đang giao không huỷ được, đơn Hoàn thành không sửa được nữa.</li>
+      </ul>
+
+      <div class="qa"><span class="q">❓ "Vì sao phải khoá trạng thái?"</span><br>
+      <span class="a">Để dữ liệu không rối: đơn đã giao mà bị huỷ thì kho hoàn sai, báo cáo doanh thu cũng sai.</span></div>
+    </div>
+  </div>
+
+  <div class="box tint">
+    <p style="margin:0"><b>🧪 Thử ngay trên host:</b> đặt 1 đơn ➜ thấy tồn kho giảm ➜ bấm Huỷ ➜ quay lại sản phẩm, tồn kho tăng về như cũ. Đây là chức năng ăn điểm nhất khi demo.</p>
+  </div>
+</section>
+
+<!-- ================= 12 - ADMIN DASHBOARD ================= -->
+<section class="page">
+  <div class="kicker">Chức năng 8 / 11 · Quản trị</div>
+  <h2>📊 Trang tổng quan: doanh thu, đơn, sản phẩm, cảnh báo sắp hết hàng</h2>
+
+  <figure>
+    <img src="../../screenshots/12-admin-tong-quan.png" alt="Admin tổng quan">
+    <figcaption>📸 ① Thẻ doanh thu (chỉ tính đơn Hoàn thành) · ② Đơn chờ xử lý · ③ Tổng đơn · ④ Sản phẩm · ⑤ Khách hàng · ⑥ Đơn mới nhất · ⑦ Danh sách sắp hết hàng · ⑧ Panel chào + nút nhanh</figcaption>
+  </figure>
+
+  <div class="two">
+    <div>
+      <h3>🧩 Code: <code class="inl">Admin\DashboardController@index</code></h3>
+<pre><span class="s">'stats'</span> =&gt; [
+    <span class="s">'products'</span>  =&gt; <span class="k">Product</span>::count(),
+    <span class="s">'orders'</span>    =&gt; <span class="k">Order</span>::count(),
+    <span class="s">'revenue'</span>   =&gt; (float) <span class="k">Order</span>::where(<span class="s">'status'</span>, <span class="s">'completed'</span>)
+                        -&gt;sum(<span class="s">'total'</span>),
+    <span class="s">'pending'</span>   =&gt; <span class="k">Order</span>::where(<span class="s">'status'</span>, <span class="s">'pending'</span>)-&gt;count(),
+],
+<span class="s">'lowStock'</span> =&gt; <span class="k">Product</span>::active()-&gt;lowStock()
+                -&gt;orderBy(<span class="s">'quantity'</span>)-&gt;take(5)-&gt;get(),</pre>
+    </div>
+    <div>
+      <h3>⚙️ Giải thích</h3>
+      <ul>
+        <li><b>①</b> Doanh thu <b>chỉ</b> cộng đơn <code class="inl">completed</code> – đúng nghiệp vụ kế toán.</li>
+        <li><b>②</b> <code class="inl">lowStock()</code> là scope: <code class="inl">quantity &lt;= 5</code> ➜ cột "Sắp hết hàng" bên phải.</li>
+        <li><b>③</b> Danh sách đơn mới nhất lấy 6 đơn, kèm tên khách.</li>
+        <li><b>④</b> Badge số đơn chờ hiện ở menu "Đơn hàng" – tính lại mỗi lần mở trang (trong layout admin).</li>
+      </ul>
+
+      <div class="qa"><span class="q">❓ "Doanh thu tính thế nào?"</span><br>
+      <span class="a">Cộng cột <code class="inl">total</code> của các đơn có trạng thái Hoàn thành. Đơn đang giao hoặc đã huỷ không tính.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 13 - ADMIN LOẠI ================= -->
+<section class="page">
+  <div class="kicker">Chức năng 9 / 11 · Quản trị</div>
+  <h2>🗂️ Quản lý loại sản phẩm (thêm / sửa / xoá có kiểm soát)</h2>
+
+  <div class="two shot-sm">
+    <figure><img src="../../screenshots/13-admin-loai-san-pham.png" alt="Loại sản phẩm"><figcaption>Bảng loại: tên, slug, số sản phẩm, trạng thái, nút Sửa/Xoá.</figcaption></figure>
+    <figure><img src="../../screenshots/14-admin-sua-loai-san-pham.png" alt="Sửa loại"><figcaption>Form sửa: tên, trạng thái hiển thị.</figcaption></figure>
+  </div>
+
+  <div class="two">
+    <div>
+      <h3>🧩 Code: xoá an toàn</h3>
+<pre><span class="k">public function</span> destroy(<span class="k">Category</span> <span class="k">$category</span>)
+{
+    <span class="k">if</span> (<span class="k">$category</span>-&gt;products()-&gt;exists()) {
+        <span class="k">return</span> back()-&gt;with(<span class="s">'error'</span>,
+          <span class="s">'Loại sản phẩm đang có sản phẩm, không thể xóa.'</span>);
+    }
+
+    <span class="k">$category</span>-&gt;delete();
+    <span class="k">return</span> redirect()-&gt;route(<span class="s">'admin.categories.index'</span>)
+        -&gt;with(<span class="s">'success'</span>, <span class="s">'Đã xóa loại sản phẩm.'</span>);
+}</pre>
+    </div>
+    <div>
+      <h3>⚙️ Giải thích</h3>
+      <ul>
+        <li><b>①</b> Tên loại ➜ tự sinh <code class="inl">slug</code> (bỏ dấu tiếng Việt): "Điện thoại" ➜ <code class="inl">dien-thoai</code>.</li>
+        <li><b>②</b> Kiểm tra <code class="inl">exists()</code>: loại còn sản phẩm thì <b>chặn xoá</b> và báo lỗi rõ ràng.</li>
+        <li><b>③</b> Lý do: bảng products có khoá ngoại tới categories; xoá bừa sẽ làm mồ côi sản phẩm.</li>
+        <li><b>④</b> Mọi thao tác xong đều <code class="inl">redirect()</code> kèm thông báo xanh/đỏ (flash message).</li>
+      </ul>
+
+      <div class="qa"><span class="q">❓ "Thầy thử xoá loại Điện thoại thì sao?"</span><br>
+      <span class="a">Web báo "Loại sản phẩm đang có sản phẩm, không thể xóa" – đúng thiết kế, dữ liệu được bảo vệ.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 14 - ADMIN SẢN PHẨM ================= -->
+<section class="page">
+  <div class="kicker">Chức năng 10 / 11 · Quản trị</div>
+  <h2>📦 Quản lý sản phẩm: CRUD + upload ảnh + gợi ý mô tả bằng AI</h2>
+
+  <div class="two shot-sm">
+    <figure><img src="../../screenshots/15-admin-san-pham.png" alt="DS sản phẩm"><figcaption>Bảng sản phẩm: ảnh nhỏ, tên, loại, giá, kho (đỏ = hết, cam = sắp hết).</figcaption></figure>
+    <figure><img src="../../screenshots/16-admin-sua-san-pham.png" alt="Sửa sản phẩm"><figcaption>Form sửa: tên, loại, giá, số lượng, mô tả (+ nút AI), ảnh, trạng thái.</figcaption></figure>
+  </div>
+
+  <div class="two">
+    <div>
+      <h3>🧩 Code: upload ảnh</h3>
+<pre><span class="k">private function</span> uploadImage(<span class="k">Request</span> <span class="k">$request</span>): ?<span class="k">string</span>
+{
+    <span class="k">if</span> (! <span class="k">$request</span>-&gt;hasFile(<span class="s">'image'</span>)) <span class="k">return</span> <span class="k">null</span>;
+
+    <span class="k">return</span> <span class="k">$request</span>-&gt;file(<span class="s">'image'</span>)
+        -&gt;store(<span class="s">'products'</span>, <span class="s">'public'</span>);   <span class="c">// ➜ storage/app/public/products</span>
+}
+
+<span class="c">// validate ảnh trước khi lưu</span>
+<span class="s">'image'</span> =&gt; [<span class="s">'nullable'</span>, <span class="s">'image'</span>,
+            <span class="s">'mimes:jpeg,png,webp,gif'</span>, <span class="s">'max:2048'</span>],</pre>
+    </div>
+    <div>
+      <h3>⚙️ Giải thích</h3>
+      <ul>
+        <li><b>①</b> Ảnh phải là file ảnh thật, chỉ nhận jpg/png/webp/gif, tối đa 2MB.</li>
+        <li><b>②</b> <code class="inl">store('products','public')</code> lưu vào <code class="inl">storage/app/public/products/</code> và trả về đường dẫn để lưu vào DB.</li>
+        <li><b>③</b> Khi sửa ảnh mới ➜ ảnh cũ bị <code class="inl">Storage::delete()</code> để không rác ổ đĩa.</li>
+        <li><b>④</b> Xoá sản phẩm cũng xoá ảnh của nó.</li>
+        <li><b>⑤</b> Nút "Gợi ý mô tả bằng AI" gọi API RouterPlus, trả về 1 đoạn mô tả tiếng Việt; nếu chưa cấu hình API key thì báo lỗi rõ ràng chứ không treo.</li>
+      </ul>
+
+      <div class="qa"><span class="q">❓ "Ảnh up lên bị lỗi 404?"</span><br>
+      <span class="a">Xem mục 16: web có route <code class="inl">/storage/{path}</code> đọc file trong storage, nên không cần symlink vẫn hiển thị.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 15 - ADMIN ĐƠN HÀNG ================= -->
+<section class="page">
+  <div class="kicker">Chức năng 11 / 11 · Quản trị</div>
+  <h2>🧾 Quản lý đơn hàng: lọc trạng thái, tìm theo mã DH00007, đổi trạng thái</h2>
+
+  <div class="two shot-sm">
+    <figure><img src="../../screenshots/17-admin-don-hang.png" alt="Admin đơn hàng"><figcaption>Chip lọc theo trạng thái (kèm số lượng) + ô tìm kiếm + bảng đơn.</figcaption></figure>
+    <figure><img src="../../screenshots/18-admin-chi-tiet-don-hang.png" alt="Admin chi tiết đơn"><figcaption>Chi tiết đơn + panel "Xử lý đơn hàng" để chuyển trạng thái.</figcaption></figure>
+  </div>
+
+  <div class="two">
+    <div>
+      <h3>🧩 Code: tìm theo mã hiển thị</h3>
+<pre><span class="c">// Mã DH00005 không phải cột DB ➜ phải tách số</span>
+<span class="k">$orderId</span> = preg_match(
+    <span class="s">'/^(?:dh)?\s*0*(\d+)$/i'</span>, <span class="k">$keyword</span>, <span class="k">$m</span>
+) ? (<span class="k">int</span>) <span class="k">$m</span>[1] : <span class="k">null</span>;
+
+<span class="k">$query</span>-&gt;where(<span class="k">function</span> (<span class="k">$query</span>) <span class="k">use</span> (<span class="k">$keyword</span>, <span class="k">$orderId</span>) {
+    <span class="k">$query</span>-&gt;where(<span class="s">'customer_name'</span>, <span class="s">'like'</span>, <span class="s">"%$keyword%"</span>)
+        -&gt;orWhere(<span class="s">'phone'</span>, <span class="s">'like'</span>, <span class="s">"%$keyword%"</span>);
+
+    <span class="k">if</span> (<span class="k">$orderId</span> !== <span class="k">null</span>) {
+        <span class="k">$query</span>-&gt;orWhere(<span class="s">'id'</span>, <span class="k">$orderId</span>);
+    }
+});</pre>
+    </div>
+    <div>
+      <h3>⚙️ Giải thích</h3>
+      <ul>
+        <li><b>①</b> Gõ <code class="inl">DH00005</code> ➜ regex bỏ chữ "DH" và các số 0 ➜ được <code class="inl">5</code> ➜ tìm <code class="inl">id = 5</code>.</li>
+        <li><b>②</b> Vẫn tìm được theo số điện thoại và tên khách như cũ.</li>
+        <li><b>③</b> Chip "Chờ xử lý 1" nghĩa là đang có 1 đơn ở trạng thái đó.</li>
+        <li><b>④</b> Đổi trạng thái chỉ theo <code class="inl">TRANSITIONS</code>: Chờ xử lý ➜ Đã xác nhận ➜ Đang giao ➜ Hoàn thành.</li>
+        <li><b>⑤</b> Huỷ đơn ở trang admin cũng hoàn kho y như phía khách.</li>
+      </ul>
+
+      <div class="qa"><span class="q">❓ "Vì sao phải viết regex?"</span><br>
+      <span class="a">Vì <code class="inl">id</code> là số (5) còn người dùng gõ mã (DH00005). Regex đổi "mã hiển thị" thành "số" để câu SQL tìm đúng.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 16 - 4 LỖI (1) ================= -->
+<section class="page">
+  <h2>🐞 Mục 16 · 4 lỗi nhóm đã tìm ra và sửa (phần 1)</h2>
+  <p class="note">Kể đoạn này khi thầy hỏi "em gặp khó khăn gì?" – ai cũng có lỗi, quan trọng là biết cách tìm ra.</p>
+
+  <h3>① 8 ảnh sản phẩm không hiển thị khi cài mới <span class="pill bad">404</span></h3>
+  <div class="two">
+    <div class="box warn">
+      <p style="margin:0 0 3pt"><b>🔎 Dấu hiệu:</b> trang chủ hiện khung ảnh vỡ, tab Network báo <code class="inl">/storage/products/… 404</code>.</p>
+      <p style="margin:0 0 3pt"><b>🧠 Nguyên nhân (2 lớp):</b></p>
+      <p style="margin:0 0 2pt">• <code class="inl">storage/app/public/.gitignore</code> chứa <code class="inl">*</code> ➜ 8 ảnh mẫu <b>không được commit</b>, bản clone mới không có file.</p>
+      <p style="margin:0">• Web cần symlink <code class="inl">public/storage</code>, nhưng nhiều máy Windows không tạo được symlink.</p>
+    </div>
+    <div class="box tip">
+      <p style="margin:0 0 3pt"><b>🛠️ Cách sửa:</b></p>
+      <p style="margin:0 0 2pt">• Sửa <code class="inl">.gitignore</code> để giữ ảnh: <code class="inl">!products/</code>, <code class="inl">!products/*.jpg</code>.</p>
+      <p style="margin:0 0 2pt">• Thêm route phục vụ ảnh, không cần symlink.</p>
+      <p style="margin:0">• Tắt route <code class="inl">storage.local</code> mặc định của framework (nó đòi chữ ký nên trả 403).</p>
+    </div>
+  </div>
+
+<pre><span class="c">// routes/web.php</span>
+<span class="k">Route</span>::get(<span class="s">'/storage/{path}'</span>, [<span class="k">StorageFileController</span>::class, <span class="s">'show'</span>])
+    -&gt;where(<span class="s">'path'</span>, <span class="s">'.*'</span>);
+
+<span class="c">// app/Http/Controllers/StorageFileController.php</span>
+<span class="k">public function</span> show(<span class="k">string</span> <span class="k">$path</span>)
+{
+    <span class="k">$path</span> = ltrim(rawurldecode(<span class="k">$path</span>), <span class="s">'/'</span>);
+    abort_if(<span class="k">$path</span> === <span class="s">''</span> || str_contains(<span class="k">$path</span>, <span class="s">'..'</span>), 404); <span class="c">// chặn ../</span>
+    <span class="k">$disk</span> = <span class="k">Storage</span>::disk(<span class="s">'public'</span>);
+    abort_unless(<span class="k">$disk</span>-&gt;exists(<span class="k">$path</span>), 404);
+    <span class="k">return</span> <span class="k">$disk</span>-&gt;response(<span class="k">$path</span>);
+}
+
+<span class="c">// config/filesystems.php → đĩa local</span>
+<span class="s">'serve'</span> =&gt; <span class="k">false</span>,   <span class="c">// nhường route storage/{path} cho mình</span></pre>
+
+  <div class="box"><p style="margin:0"><b>✅ Kết quả:</b> 8/8 ảnh trả <code class="inl">200 image/jpeg</code> cả khi <b>không</b> có symlink. Có test tự động kiểm tra việc này.</p></div>
+
+  <div class="box tint">
+    <p style="margin:0 0 3pt"><b>🧪 Tự kiểm tra lại trong 1 phút (nếu thầy yêu cầu)</b></p>
+    <ol style="margin:0">
+      <li>Mở tab mới dán <code class="inl">/storage/products/iphone-13.jpg</code> ➜ phải thấy ảnh, không phải 404.</li>
+      <li>Nhấn F12 ➜ tab <b>Network</b> ➜ tải lại trang chủ ➜ các ảnh đều <b>200</b>, cột Type là <code class="inl">jpeg</code>.</li>
+      <li>Vào <code class="inl">/admin/orders?q=DH00005</code> ➜ đúng 1 dòng kết quả.</li>
+    </ol>
+  </div>
+
+  <h3>② Tìm đơn theo mã DH00007 không ra <span class="pill bad">sai kết quả</span></h3>
+  <div class="two">
+    <div>
+      <p style="margin:0"><b>🔎 Nguyên nhân:</b> ô tìm kiếm so <code class="inl">id = "DH00007"</code> trong khi <code class="inl">id</code> là số <b>7</b>. Không bao giờ khớp.</p>
+      <p style="margin:0"><b>🛠️ Cách sửa:</b> tách số từ mã rồi so sánh (code ở trang 15).</p>
+    </div>
+    <div>
+      <p style="margin:0"><b>✅ Kết quả:</b> <code class="inl">DH00005</code>, <code class="inl">dh5</code>, <code class="inl">00005</code>, <code class="inl">5</code> đều ra đúng 1 đơn.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 17 - 4 LỖI (2) ================= -->
+<section class="page">
+  <h2>🐞 Mục 17 · 4 lỗi nhóm đã tìm ra và sửa (phần 2)</h2>
+
+  <h3>③ Trang quản trị bị tràn ngang trên điện thoại <span class="pill warn">390px</span></h3>
+  <div class="two">
+    <div class="box warn">
+      <p style="margin:0 0 2pt"><b>🔎 Dấu hiệu:</b> mở trên điện thoại (hoặc thu nhỏ cửa sổ còn 390px) thấy cả trang bị đẩy rộng, phải kéo ngang, chữ bị cắt.</p>
+      <p style="margin:0"><b>🧠 Nguyên nhân:</b> bảng admin rộng tối thiểu 660px. Cột nội dung là <code class="inl">grid item</code>, mặc định <code class="inl">min-width: auto</code> nên nó phình theo bảng ➜ cả trang rộng ra.</p>
+    </div>
+    <div class="box tip">
+      <p style="margin:0 0 2pt"><b>🛠️ Cách sửa:</b> 1 dòng CSS</p>
+<pre style="margin:0"><span class="c">/* style.css */</span>
+.admin-shell &gt; * { min-width: 0; }</pre>
+      <p style="margin:2pt 0 0">Bảng vẫn rộng nhưng chỉ <b>cuộn trong khung</b> <code class="inl">.table-wrap</code>, trang không tràn.</p>
+    </div>
+  </div>
+  <div class="box"><p style="margin:0"><b>✅ Đo lại:</b> trước khi sửa trang rộng <b>718px</b>; sau khi sửa còn <b>375px</b> ở màn 390px ➜ không còn thanh cuộn ngang.</p></div>
+
+  <h3>④ Đăng xuất làm mất giỏ hàng <span class="pill bad">mất dữ liệu</span></h3>
+  <div class="two">
+    <div class="box warn">
+      <p style="margin:0 0 2pt"><b>🔎 Dấu hiệu:</b> khách bỏ 3 món vào giỏ, bấm Đăng xuất ➜ đăng nhập lại thấy giỏ trống.</p>
+      <p style="margin:0"><b>🧠 Nguyên nhân:</b> giỏ lưu trong <b>session</b>; hàm <code class="inl">logout()</code> gọi <code class="inl">session()-&gt;invalidate()</code> để bảo mật, mà lệnh này <b>xoá sạch</b> session ➜ giỏ mất theo.</p>
+    </div>
+    <div class="box tip">
+      <p style="margin:0 0 2pt"><b>🛠️ Cách sửa:</b> lấy giỏ ra trước, xoá session, rồi trả giỏ vào session mới.</p>
+<pre style="margin:0"><span class="k">$cart</span> = <span class="k">$request</span>-&gt;session()-&gt;get(<span class="k">Cart</span>::SESSION_KEY, []);
+
+<span class="k">Auth</span>::logout();
+<span class="k">$request</span>-&gt;session()-&gt;invalidate();
+<span class="k">$request</span>-&gt;session()-&gt;regenerateToken();
+
+<span class="k">if</span> (<span class="k">$cart</span> !== []) {
+    <span class="k">$request</span>-&gt;session()-&gt;put(<span class="k">Cart</span>::SESSION_KEY, <span class="k">$cart</span>);
+}</pre>
+    </div>
+  </div>
+  <div class="box"><p style="margin:0"><b>✅ Kết quả:</b> đăng xuất xong badge giỏ vẫn hiện số cũ, vào /cart vẫn thấy đủ món. Có test tự động cho cả 4 lỗi: <code class="inl">php artisan test</code> ➜ 14 passed.</p></div>
+
+  <div class="box tint">
+    <p style="margin:0"><b>💡 Bài học để nói với thầy:</b> "Mỗi lỗi nhóm làm theo 3 bước: <b>tái hiện</b> (làm sao xuất hiện) ➜ <b>tìm nguyên nhân</b> (đọc code, xem log/network) ➜ <b>sửa + viết test</b> để lỗi không quay lại."</p>
+  </div>
+</section>
+
+<!-- ================= 18 - CSDL ================= -->
+<section class="page">
+  <h2>🗄️ Mục 18 · Cơ sở dữ liệu: 5 bảng, quan hệ 1–nhiều</h2>
+
+  <div class="box tint">
+    <div class="flow">
+      <div class="n"><b>users</b>👤 tài khoản<br><small>role: admin/customer</small></div><span class="a">➜</span>
+      <div class="n"><b>orders</b>🧾 đơn hàng<br><small>user_id</small></div><span class="a">➜</span>
+      <div class="n"><b>order_items</b>📋 dòng đơn<br><small>order_id, product_id</small></div><span class="a">➜</span>
+      <div class="n"><b>products</b>📦 sản phẩm<br><small>category_id</small></div><span class="a">➜</span>
+      <div class="n"><b>categories</b>🗂️ loại</div>
+    </div>
+
+  </div>
+
+  <table>
+    <tr><th style="width:26mm">Bảng</th><th>Cột chính</th><th style="width:56mm">Ghi chú</th></tr>
+    <tr><td><b>users</b></td><td><code>id, name, email, password, phone, address, role</code></td><td>password băm bcrypt; role quyết định quyền admin</td></tr>
+    <tr><td><b>categories</b></td><td><code>id, name, slug, status</code></td><td>status=0 ➜ ẩn khỏi web</td></tr>
+    <tr><td><b>products</b></td><td><code>id, category_id, name, description, price, quantity, image, status</code></td><td>quantity = tồn kho (bị trừ khi đặt hàng)</td></tr>
+    <tr><td><b>orders</b></td><td><code>id, user_id, customer_name, phone, address, note, total, shipping_fee, payment_method, status</code></td><td>status: pending → confirmed → shipping → completed / cancelled</td></tr>
+    <tr><td><b>order_items</b></td><td><code>id, order_id, product_id, product_name, price, qty, subtotal</code></td><td>lưu tên + giá tại lúc mua</td></tr>
+  </table>
+
+  <div class="two">
+    <div class="box">
+      <p style="margin:0 0 3pt"><b>🔗 Quan hệ khai báo trong Model</b></p>
+<pre style="margin:0"><span class="c">// Order.php</span>
+<span class="k">public function</span> items() {
+    <span class="k">return</span> <span class="k">$this</span>-&gt;hasMany(<span class="k">OrderItem</span>::class);
+}
+<span class="k">public function</span> user() {
+    <span class="k">return</span> <span class="k">$this</span>-&gt;belongsTo(<span class="k">User</span>::class);
+}</pre>
+    </div>
+    <div class="box">
+      <p style="margin:0 0 3pt"><b>❓ Câu hỏi hay gặp</b></p>
+      <p style="margin:0 0 2pt"><b>Vì sao có order_items?</b> Một đơn có nhiều sản phẩm ➜ cần bảng phụ. Đây là chuẩn hoá dữ liệu, tránh lưu mảng trong 1 cột.</p>
+      <p style="margin:0"><b>Vì sao lưu giá trong order_items?</b> Giá sản phẩm đổi theo thời gian, đơn cũ phải giữ giá lúc mua.</p>
+    </div>
+  </div>
+
+  <div class="box warn">
+    <p style="margin:0"><b>🗣️ Câu nói ghi điểm:</b> "Khoá ngoại (foreign key) giữ cho dữ liệu không mồ côi: không thể tạo đơn cho user không tồn tại, không thể xoá loại còn sản phẩm."</p>
+  </div>
+</section>
+
+<!-- ================= 19 - ROUTE ================= -->
+<section class="page">
+  <h2>🧭 Mục 19 · Bảng route: URL nào gọi hàm nào</h2>
+  <p class="note">Không cần học thuộc – chỉ cần biết mở <code class="inl">routes/web.php</code> và đọc theo bảng này.</p>
+
+  <div class="two">
+    <div>
+      <h3>👤 Phía khách</h3>
+      <table>
+        <tr><th>URL</th><th>Hàm xử lý</th></tr>
+        <tr><td><code>/</code></td><td>HomeController@index</td></tr>
+        <tr><td><code>/products</code></td><td>ProductController@index</td></tr>
+        <tr><td><code>/products/{id}</code></td><td>ProductController@show</td></tr>
+        <tr><td><code>/login</code> <code>/register</code></td><td>AuthController</td></tr>
+        <tr><td><code>/cart</code></td><td>CartController@index</td></tr>
+        <tr><td><code>/cart/add</code></td><td>CartController@add</td></tr>
+        <tr><td><code>/checkout</code></td><td>OrderController@place</td></tr>
+        <tr><td><code>/orders</code></td><td>OrderController@index</td></tr>
+        <tr><td><code>/orders/{id}/cancel</code></td><td>OrderController@cancel</td></tr>
+        <tr><td><code>/storage/{path}</code></td><td>StorageFileController@show</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>🛠️ Phía quản trị (cần đăng nhập admin)</h3>
+      <table>
+        <tr><th>URL</th><th>Hàm xử lý</th></tr>
+        <tr><td><code>/admin</code></td><td>Admin\DashboardController@index</td></tr>
+        <tr><td><code>/admin/categories</code></td><td>Admin\CategoryController@index</td></tr>
+        <tr><td><code>/admin/categories/create</code></td><td>…@create</td></tr>
+        <tr><td><code>/admin/categories/update/{id}</code></td><td>…@update</td></tr>
+        <tr><td><code>/admin/categories/delete/{id}</code></td><td>…@destroy</td></tr>
+        <tr><td><code>/admin/products</code></td><td>Admin\ProductController@index</td></tr>
+        <tr><td><code>/admin/products/update/{id}</code></td><td>…@update</td></tr>
+        <tr><td><code>/admin/products/description</code></td><td>…@generateDescription (AI)</td></tr>
+        <tr><td><code>/admin/orders</code></td><td>Admin\OrderController@index</td></tr>
+        <tr><td><code>/admin/orders/{id}/status</code></td><td>Admin\OrderController@updateStatus</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="box tip">
+    <p style="margin:0 0 3pt"><b>🔧 Lệnh hay dùng khi thầy yêu cầu</b></p>
+    <table style="margin:0">
+      <tr><th style="width:62mm">Lệnh</th><th>Để làm gì</th></tr>
+      <tr><td><code>php artisan serve</code></td><td>Chạy web ở http://127.0.0.1:8000</td></tr>
+      <tr><td><code>php artisan migrate --seed</code></td><td>Tạo bảng + nạp dữ liệu mẫu</td></tr>
+      <tr><td><code>php artisan migrate:fresh --seed</code></td><td>Xoá sạch rồi tạo lại (khi demo bị rối dữ liệu)</td></tr>
+      <tr><td><code>php artisan test</code></td><td>Chạy test tự động (14 test)</td></tr>
+      <tr><td><code>php artisan route:list</code></td><td>Xem toàn bộ route</td></tr>
+      <tr><td><code>tail -f storage/logs/laravel.log</code></td><td>Xem lỗi khi web trắng trang</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================= 20 - KỊCH BẢN DEMO ================= -->
+<section class="page">
+  <h2>🎬 Mục 20 · Kịch bản demo 5 phút (đọc là diễn được)</h2>
+
+  <div class="box">
+    <p class="big" style="margin:0 0 4pt">🎤 Phần 1 · Mở web (30 giây)</p>
+    <p style="margin:0 0 2pt">"Đây là website bán hàng em làm bằng Laravel 12, dữ liệu MySQL. Trang chủ lấy 8 sản phẩm mới nhất và 3 loại sản phẩm từ database."</p>
+
+  </div>
+
+  <div class="box">
+    <p class="big" style="margin:0 0 4pt">🛒 Phần 2 · Mua hàng (2 phút)</p>
+    <ol class="step-list">
+      <li>Mở <b>Sản phẩm</b> ➜ gõ "iphone" vào ô tìm ➜ bấm <b>Lọc</b>.
+        <br><small>🎤 "Tìm kiếm dùng <code class="inl">LIKE</code> trên tên và mô tả, kết quả phân trang 9 sản phẩm/trang."</small></li>
+      <li>Bấm vào sản phẩm ➜ nói: "Trang chi tiết dùng route model binding, id trên URL được Laravel đổi thành object sản phẩm."</li>
+      <li>Chọn số lượng <b>2</b> ➜ <b>Thêm vào giỏ</b> ➜ chỉ vào badge giỏ ở header: "Số này là tổng quantity trong session."</li>
+      <li>Vào <b>Giỏ hàng</b> ➜ đổi số lượng ➜ nói: "Giỏ tự giới hạn theo tồn kho, không cho vượt."</li>
+      <li><b>Tiến hành thanh toán</b> ➜ chọn COD ➜ <b>Đặt hàng</b>.</li>
+      <li>Ở trang đơn: "Đơn được tạo trong transaction: tạo order, tạo order_items, trừ kho, xoá giỏ. Mã DH000xx sinh từ id."</li>
+    </ol>
+  </div>
+
+  <div class="box">
+    <p class="big" style="margin:0 0 4pt">🔁 Phần 3 · Huỷ đơn &amp; hoàn kho (1 phút)</p>
+    <ol class="step-list">
+      <li>Mở lại sản phẩm vừa mua ➜ chỉ số tồn kho <b>đã giảm</b>.</li>
+      <li>Vào đơn ➜ bấm <b>Huỷ đơn</b> ➜ quay lại sản phẩm ➜ tồn kho <b>tăng lại</b>.
+        <br><small>🎤 "Huỷ đơn gọi <code class="inl">restoreStock()</code> để cộng lại kho, và chỉ đơn Chờ xử lý mới huỷ được."</small></li>
+    </ol>
+  </div>
+
+  <div class="box">
+    <p class="big" style="margin:0 0 4pt">🛠️ Phần 4 · Quản trị (1,5 phút)</p>
+    <ol class="step-list">
+      <li>Đăng nhập <code class="inl">admin@shop.local</code> ➜ vào <b>Tổng quan</b>: "Doanh thu chỉ tính đơn Hoàn thành."</li>
+      <li><b>Sản phẩm</b> ➜ Sửa 1 sản phẩm ➜ đổi giá hoặc upload ảnh ➜ Lưu.</li>
+      <li><b>Đơn hàng</b> ➜ gõ <b>DH00005</b> ➜ Tìm: "Tìm được theo mã hiển thị vì em tách số từ mã."</li>
+      <li>Mở 1 đơn ➜ đổi trạng thái ➜ nói: "Chỉ chuyển được theo đúng thứ tự, không nhảy cóc."</li>
+      <li>Thu nhỏ cửa sổ (hoặc mở điện thoại): "Giao diện admin responsive, bảng cuộn trong khung, không tràn trang."</li>
+    </ol>
+  </div>
+
+  <div class="box tip">
+    <p style="margin:0"><b>⏱️ Nếu chỉ còn 1 phút:</b> làm Phần 2 bước 5–6 + Phần 3 (đặt hàng rồi huỷ, chỉ tồn kho tăng giảm). Đây là phần thể hiện rõ nhất nghiệp vụ.</p>
+  </div>
+</section>
+
+<!-- ================= 21 - HỎI ĐÁP ================= -->
+<section class="page">
+  <h2>❓ Mục 21 · 15 câu thầy hay hỏi + câu trả lời mẫu</h2>
+
+  <div class="qa"><span class="q">1. Vì sao chọn Laravel mà không dùng PHP thuần?</span><br>
+  <span class="a">Laravel cho sẵn routing, ORM, validate, session, bảo mật (CSRF, hash mật khẩu) nên nhóm tập trung vào nghiệp vụ. PHP thuần phải tự viết tất cả, dễ lỗi bảo mật.</span></div>
+
+  <div class="qa"><span class="q">2. MVC là gì, trong project nằm ở đâu?</span><br>
+  <span class="a">M = Model (app/Models, nói chuyện với DB), V = View (resources/views, HTML), C = Controller (app/Http/Controllers, xử lý). Route nối URL tới Controller.</span></div>
+
+  <div class="qa"><span class="q">3. Dữ liệu giỏ hàng lưu ở đâu?</span><br>
+  <span class="a">Trong session (server), không phải DB. Nhờ vậy khách chưa đăng nhập vẫn mua được. Khi đặt hàng xong mới ghi vào bảng orders.</span></div>
+
+  <div class="qa"><span class="q">4. Vì sao dùng transaction khi đặt hàng?</span><br>
+  <span class="a">Để 4 việc (tạo đơn, tạo dòng đơn, trừ kho, xoá giỏ) hoặc cùng thành công, hoặc cùng huỷ. Nếu lỗi giữa đường, dữ liệu không bị nửa vời.</span></div>
+
+  <div class="qa"><span class="q">5. lockForUpdate() để làm gì?</span><br>
+  <span class="a">Khoá dòng sản phẩm trong lúc kiểm tra và trừ kho, tránh 2 khách mua cùng lúc làm kho bị âm.</span></div>
+
+  <div class="qa"><span class="q">6. Làm sao biết khách nào xem đơn nào?</span><br>
+  <span class="a">Mỗi đơn có <code class="inl">user_id</code>. Trang /orders chỉ lấy <code class="inl">auth()-&gt;user()-&gt;orders()</code>; xem đơn người khác thì <code class="inl">abort(404)</code>.</span></div>
+
+  <div class="qa"><span class="q">7. Mã đơn DH00005 lưu ở cột nào?</span><br>
+  <span class="a">Không lưu. Model sinh ra từ id: <code class="inl">'DH'.str_pad($id,5,'0')</code>. Vì vậy tìm kiếm phải tách số.</span></div>
+
+  <div class="qa"><span class="q">8. Trạng thái đơn được kiểm soát thế nào?</span><br>
+  <span class="a">Bảng <code class="inl">TRANSITIONS</code> quy định trạng thái nào được sang trạng thái nào; hàm <code class="inl">canTransitionTo()</code> chặn các bước sai.</span></div>
+
+  <div class="qa"><span class="q">9. Ảnh sản phẩm lưu ở đâu, vì sao không lưu vào DB?</span><br>
+  <span class="a">File lưu ở <code class="inl">storage/app/public/products</code>, DB chỉ lưu chuỗi đường dẫn. Lưu file trong DB sẽ làm DB phình rất nhanh.</span></div>
+
+  <div class="qa"><span class="q">10. Nếu không tạo được symlink thì ảnh có hiện không?</span><br>
+  <span class="a">Có. Nhóm viết route <code class="inl">/storage/{path}</code> để đọc file trong storage và trả về đúng content-type.</span></div>
+
+  <div class="qa"><span class="q">11. Làm sao chặn người lạ xoá sản phẩm?</span><br>
+  <span class="a">Route admin nằm trong middleware <code class="inl">auth</code> + <code class="inl">admin</code>; kiểm tra <code class="inl">role === 'admin'</code>, sai thì 403. Form đều có CSRF token.</span></div>
+
+  <div class="qa"><span class="q">12. Mật khẩu có bị lộ không?</span><br>
+  <span class="a">Không. Laravel băm bằng bcrypt; DB chỉ có chuỗi hash, không thể dịch ngược. So khớp bằng <code class="inl">Auth::attempt()</code>.</span></div>
+
+  <div class="qa"><span class="q">13. Web có test không?</span><br>
+  <span class="a">Có, 14 test tự động (<code class="inl">php artisan test</code>), trong đó có test cho tìm đơn theo mã, route ảnh và giữ giỏ sau đăng xuất.</span></div>
+
+  <div class="qa"><span class="q">14. Hạn chế của project?</span><br>
+  <span class="a">Chưa thanh toán online thật (mới COD/chuyển khoản ghi nhận), chưa có mã giảm giá, email xác nhận, API mobile.</span></div>
+
+  <div class="qa"><span class="q">15. Hướng phát triển?</span><br>
+  <span class="a">Tích hợp VNPay/MoMo, thêm mã giảm giá + phí ship theo khu vực, đánh giá sản phẩm, gửi email/SMS khi đổi trạng thái, thống kê doanh thu theo tháng.</span></div>
+</section>
+
+<!-- ================= 22 - CHECKLIST ================= -->
+<section class="page">
+  <h2>✅ Mục 22 · Checklist trước giờ kiểm tra online</h2>
+
+  <div class="two">
+    <div class="box">
+      <p style="margin:0 0 4pt"><b>🧰 Trước khi vào phòng (làm trước 30 phút)</b></p>
+      <ul style="margin:0">
+        <li>☐ Đã cài XAMPP, bật MySQL</li>
+        <li>☐ Đã <code class="inl">composer install</code></li>
+        <li>☐ Có file <code class="inl">.env</code> + <code class="inl">key:generate</code></li>
+        <li>☐ Đã <code class="inl">migrate --seed</code> (thấy 8 sản phẩm, 5 đơn)</li>
+        <li>☐ <code class="inl">php artisan serve</code> chạy, mở được trang chủ</li>
+        <li>☐ Ảnh sản phẩm hiện đủ 8 cái</li>
+        <li>☐ Đăng nhập được admin và khách</li>
+        <li>☐ Đã thử đặt 1 đơn + huỷ 1 đơn</li>
+        <li>☐ <code class="inl">php artisan test</code> ➜ 14 passed</li>
+        <li>☐ Mở sẵn 3 tab: web local · web trên host · GitHub</li>
+      </ul>
+    </div>
+    <div class="box">
+      <p style="margin:0 0 4pt"><b>🎯 Trong lúc kiểm tra</b></p>
+      <ul style="margin:0">
+        <li>☐ Ngồi đúng máy đã cài sẵn, không cài lại từ đầu</li>
+        <li>☐ Nói theo công thức: bấm gì ➜ hàm nào ➜ làm gì ➜ trả về đâu</li>
+        <li>☐ Mở sẵn <code class="inl">routes/web.php</code> để chỉ route</li>
+        <li>☐ Biết 1 lỗi mình đã sửa để kể (mục 16–17)</li>
+        <li>☐ Biết chỉ ra bảng DB khi thầy hỏi dữ liệu nằm đâu</li>
+        <li>☐ Nếu web lỗi: đọc <code class="inl">storage/logs/laravel.log</code> thay vì hoảng</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box warn">
+    <p style="margin:0 0 3pt"><b>🚑 Cứu hộ nhanh khi web "trắng trang"</b></p>
+    <ol style="margin:0">
+      <li>Mở <code class="inl">storage/logs/laravel.log</code>, xem dòng cuối.</li>
+      <li>Lỗi DB ➜ kiểm tra MySQL đang chạy + 4 dòng DB_ trong <code class="inl">.env</code>.</li>
+      <li>Lỗi "No application encryption key" ➜ chạy <code class="inl">php artisan key:generate</code>.</li>
+      <li>Dữ liệu rối khi demo ➜ <code class="inl">php artisan migrate:fresh --seed</code> rồi diễn lại.</li>
+      <li>Vẫn lỗi ➜ xoá <code class="inl">storage/framework/views/*.php</code> và tải lại trang.</li>
+    </ol>
+  </div>
+
+  <div class="box dark">
+    <p style="margin:0 0 3pt; color:#fff"><b>📌 Thông tin nộp bài</b></p>
+    <p style="margin:0 0 2pt">🌐 Website demo: <b>https://shopbanhang.fwh.is</b></p>
+    <p style="margin:0 0 2pt">💻 GitHub: <b>https://github.com/duylequang2303/manguonmo</b></p>
+    <p style="margin:0 0 2pt">👑 Admin: admin@shop.local / password &nbsp;·&nbsp; 🙋 Khách: customer@shop.local / password</p>
+    <p style="margin:0">🧰 Laravel 12 · PHP 8.2 · MySQL · Bootstrap 5 · Blade · 14 test tự động</p>
+  </div>
+
+  <p style="margin-top:8pt; text-align:center; color:#64748b; font-size:9pt">
+    🎓 Hiểu 4 câu chuyện ở trang 2 + thuộc 5 câu hỏi đầu ở trang 21 là đủ tự tin trả lời.<br>
+    Chúc bạn bảo vệ project thành công!
+  </p>
+</section>
+
+</body>
+</html>
